@@ -14,4 +14,4 @@ from ai_eval.config import Config, ModelSpec, load_config
 from ai_eval.runner import check
 
 __all__ = ["Config", "ModelSpec", "check", "load_config"]
-__version__ = "1.0.0"
+__version__ = "1.1.0"

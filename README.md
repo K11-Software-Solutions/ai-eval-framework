@@ -37,6 +37,32 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
 
 Each metric scores 0–1. A test fails when any metric is below its threshold in `ai-eval.config.yaml`.
 
+## Verdicts
+
+Every run ends with one of three verdicts. It appears at the top of the job summary and the PR comment, and as the reusable workflow's `result` output:
+
+| Verdict | Exit code | Meaning | What to do |
+|---|---|---|---|
+| ✅ `passed` | 0 | Every metric met its threshold. Also used when nothing ran, e.g. no token on a fork PR | Nothing |
+| ❌ `failed` | 1 | **Quality gate:** at least one metric scored below its threshold | Look at the failing cases. The app got worse, or the threshold is too strict |
+| ⚠️ `error` | 2 | **The run couldn't judge quality:** a metric crashed (judge or provider down, bad model ID), a test failed before reaching a metric check, or pytest couldn't run | Fix the setup and re-run. This says nothing about answer quality |
+
+`fail-on-threshold: false` turns quality failures into warnings. Errors always fail the job.
+
+## Keeping answers out of public logs
+
+Results normally include each case's input, the app's answer and the judge's reasoning, which makes failures easy to debug. In a **public** repo, logs, job summaries, PR comments and artifacts are visible to everyone.
+
+With **redaction** on, only case IDs, scores, thresholds and a SHA-256 hash of each case's content are recorded. Pytest tracebacks are also turned off, and errors show only the exception type.
+
+| Setting | Where |
+|---|---|
+| `redact-outputs: auto` (default) / `true` / `false` | Reusable workflow input. `auto` always redacts in a public repo; in a private repo the config file decides |
+| `redact_outputs: true` | `ai-eval.config.yaml` |
+| `AI_EVAL_REDACT=true` | Environment variable (overrides the config file) |
+
+This repo turns redaction off because its demo data is made up. Leave it on for anything with real user questions.
+
 ## Setup (one time)
 
 1. **Create a Hugging Face token.** Go to https://huggingface.co/settings/tokens, choose **Fine-grained**, and tick **"Make calls to Inference Providers"**.
@@ -101,7 +127,11 @@ check(test_case, rag_metrics(cfg, judge), suite="my-rag", case_id=golden["id"])
 - **Calling the reusable workflow:** set *Settings → Actions → General → Access* to "Accessible from repositories in the organization".
 - **Installing the package:** pass a `FRAMEWORK_TOKEN` secret, a fine-grained PAT with read access to this repo's contents.
 
-**Versioning:** consumers pin to `@v1`. Tag releases as `v1.x.y` and move the `v1` tag forward for compatible changes.
+**Versioning and pinning:**
+
+- **`@v1`** follows compatible releases (`v1.x.y`), and the `v1` tag moves forward with each one. That's convenient, but a tag can be moved.
+- **For fully controlled CI**, pin both the workflow and `framework-spec` to a full commit SHA, for example `reusable-ai-eval.yml@<sha> # v1.1.0` and `framework-spec: "ai-eval-framework[agents] @ git+https://github.com/K11-Software-Solutions/ai-eval-framework@<sha>"`.
+- **This repo's own workflows** pin every third-party action to a commit SHA, and check out with `persist-credentials: false` so the token isn't left in the job's git config.
 
 ## Configuration
 
@@ -111,6 +141,7 @@ check(test_case, rag_metrics(cfg, judge), suite="my-rag", case_id=golden["id"])
 |---|---|
 | `AI_EVAL_BACKEND` | `hf_api` (default, CI) or `local` |
 | `AI_EVAL_SET` | `smoke` (PRs) or `full` (nightly) |
+| `AI_EVAL_REDACT` | `true` to record only ids, scores and content hashes |
 | `AI_EVAL_JUDGE_MODEL` / `AI_EVAL_APP_MODEL` / `AI_EVAL_EMBEDDING_MODEL` | Swap models without editing files |
 | `AI_EVAL_CONFIG` | Use a different config file |
 
@@ -129,6 +160,7 @@ Tips:
 
 | Symptom | Fix |
 |---|---|
+| Verdict is `error` with `HfHubHTTPError` / `Timeout` | The provider or judge is unavailable. Re-run, or switch provider or model in the config |
 | All eval tests skipped | `HF_TOKEN` isn't set (or isn't passed to a fork PR, which is expected) |
 | `model ... is not supported by provider` | Pick another model, or set `provider:` explicitly, in `ai-eval.config.yaml` |
 | 429 / rate limit | Retried automatically. If it persists, lower the case count or upgrade the HF plan |

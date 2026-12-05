@@ -20,5 +20,7 @@ SYSTEM_PROMPT = (
     "Politely decline anything else. "
     "Use only facts stated in the store policies: never add prices, conditions or options "
     "they don't state, and keep each condition attached to the option it applies to. "
-    "If the policies don't cover something, say you don't know."
+    "If the policies don't cover something, say you don't know. "
+    "Remember what the customer tells you in this conversation (their name, what they ordered, "
+    "dates) and repeat it back when they ask: that is their own information, not private data."
 )

@@ -1,0 +1,9 @@
+# Demo eval results
+
+Scores from the [ai-eval-framework](https://github.com/K11-Software-Solutions/ai-eval-framework) demo apps (chatbot, RAG, agent), added automatically by CI after scheduled, manual and `main` runs. The demo data is made up, so full answers and judge reasons are included.
+
+**Latest run:** [summary](latest/summary.md) · [raw scores](latest/ai-eval-results.json)
+
+| Date (UTC) | Set | Verdict | Failed cases | Commit | Run | Details |
+|---|---|---|---|---|---|---|
+| 2026-12-05 23:07 | smoke | ❌ failed | 2/7 | `d5ca02b` | [#47580257842](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/47580257842) | [summary](runs/2026-12-05T230715Z_smoke_47580257842/summary.md) |

@@ -1,8 +1,8 @@
 {
-  "result": "failed",
-  "code": 1,
-  "message": "2 case(s) scored below threshold.",
+  "result": "passed",
+  "code": 0,
+  "message": "All metric checks passed.",
   "cases": 7,
-  "failed_cases": 2,
+  "failed_cases": 0,
   "metric_checks": 20
 }

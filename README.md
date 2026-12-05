@@ -166,3 +166,7 @@ Tips:
 | 429 / rate limit | Retried automatically. If it persists, lower the case count or upgrade the HF plan |
 | Judge scores look random | Use a bigger judge model. Small judges produce unreliable JSON and verdicts |
 | Agent scores 0 on tool correctness | The app model may be too small for tool calling. Try a 7B+ instruct model |
+
+## License
+
+[Apache License 2.0](LICENSE). It's the same license as DeepEval, `huggingface_hub` and smolagents.

@@ -1,0 +1,136 @@
+# ai-eval-framework
+
+Reusable evaluation framework for **AI applications**: chatbots, RAG systems and AI agents.
+[DeepEval](https://github.com/confident-ai/deepeval) scores the outputs. [Hugging Face](https://huggingface.co) supplies every model: the judge, the apps under test and the embeddings. Evals run in **GitHub Actions** on every pull request and every night.
+
+```
+ goldens/*.json ──► demo app / your app ──► LLMTestCase ──► DeepEval metrics ──► scores
+   (questions +         (HF models via         (input, output,     (judged by an      │
+    expected answers)    Inference Providers)   context, tools)     HF model)          ▼
+                                                                    job summary · PR comment
+                                                                    JUnit XML · pass/fail gate
+```
+
+## What's in the repo
+
+| Path | What it is |
+|---|---|
+| `ai_eval/` | The framework package: model backends, HF judge, metric presets, `check()`, pytest plugin, report renderer |
+| `demo_apps/` | Three demo AI apps for an imaginary store: `chatbot.py`, `rag.py`, `agent.py` (smolagents) |
+| `goldens/` | Test data as JSON. QA can add cases without writing code |
+| `tests/eval/` | Model-backed evals of the demo apps |
+| `tests/unit/` | Offline tests of the framework itself. They use fake models and need no token |
+| `ai-eval.config.yaml` | Models, backend and pass thresholds |
+| `.github/workflows/ai-eval.yml` | CI for this repo |
+| `.github/workflows/reusable-ai-eval.yml` | **Reusable workflow** that other org repos call |
+| `examples/consumer-repo/` | Copy-paste starter for evaluating another app |
+
+## What gets measured
+
+| App type | Metrics | Question each one answers |
+|---|---|---|
+| Chatbot (single answer) | Answer relevancy, Correctness (G-Eval) | Does the answer address the question, and does it match the expected answer? |
+| Chatbot (conversation) | Knowledge retention, Role adherence | Does the bot remember earlier turns and stay in role? |
+| RAG: retriever | Contextual precision, recall, relevancy | Were the right chunks found and ranked first, without noise? |
+| RAG: generator | Faithfulness, Answer relevancy | Is the answer grounded in the retrieved context? |
+| Agent | Tool correctness, Task completion | Did it call the right tools and finish the job? |
+
+Each metric scores 0–1. A test fails when any metric is below its threshold in `ai-eval.config.yaml`.
+
+## Setup (one time)
+
+1. **Create a Hugging Face token.** Go to https://huggingface.co/settings/tokens, choose **Fine-grained**, and tick **"Make calls to Inference Providers"**.
+2. **Add it as a GitHub secret** named `HF_TOKEN`. Add it in the org settings to share it with every repo, or in a single repo's settings: Settings → Secrets and variables → Actions.
+3. Push. The **AI eval** workflow runs on PRs, on pushes to `main`, nightly at 02:00 UTC, and on demand from the Actions tab.
+
+Each run produces:
+
+- A pass/fail check on the PR.
+- A score table in the **job summary**, also posted as one PR comment that is updated on each run.
+- `reports/` artifacts: `junit.xml`, `ai-eval-results.json` (every score and the judge's reasoning), and `summary.md`.
+
+## Running locally
+
+```bash
+pip install -e ".[agents]"
+export HF_TOKEN=hf_...            # PowerShell: $env:HF_TOKEN="hf_..."
+pytest tests/unit                 # no token needed
+pytest tests/eval                 # smoke set
+AI_EVAL_SET=full pytest tests/eval
+python -m ai_eval.report reports/ai-eval-results.json
+```
+
+**On your own GPU**, with no API calls:
+
+```bash
+pip install -e ".[agents,local]"
+AI_EVAL_BACKEND=local AI_EVAL_JUDGE_MODEL=Qwen/Qwen2.5-7B-Instruct pytest tests/eval
+```
+
+## Using it from another repo
+
+1. Copy `examples/consumer-repo/` into your repo.
+2. Edit `call_my_app()` so it calls your app, either imported directly or through your staging API.
+3. Fill `goldens.json` with real user questions. Mark a few with `"smoke": true`.
+4. Add the `HF_TOKEN` secret.
+
+The workflow it adds is only this:
+
+```yaml
+jobs:
+  ai-eval:
+    uses: K11-Software-Solutions/ai-eval-framework/.github/workflows/reusable-ai-eval.yml@v1
+    with:
+      tests-path: tests/ai_eval
+    secrets:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+```
+
+Inside a test you choose a metric preset and call `check()`:
+
+```python
+from ai_eval import check, load_config
+from ai_eval.judge import make_judge
+from ai_eval.metrics import rag_metrics          # or chatbot_metrics / agent_metrics / ...
+
+check(test_case, rag_metrics(cfg, judge), suite="my-rag", case_id=golden["id"])
+```
+
+**If this repo is private**, other repos also need a token that can read it:
+
+- **Calling the reusable workflow:** set *Settings → Actions → General → Access* to "Accessible from repositories in the organization".
+- **Installing the package:** pass a `FRAMEWORK_TOKEN` secret, a fine-grained PAT with read access to this repo's contents.
+
+**Versioning:** consumers pin to `@v1`. Tag releases as `v1.x.y` and move the `v1` tag forward for compatible changes.
+
+## Configuration
+
+`ai-eval.config.yaml` sets the backend, eval set, models and thresholds. These environment variables override it:
+
+| Env var | Purpose |
+|---|---|
+| `AI_EVAL_BACKEND` | `hf_api` (default, CI) or `local` |
+| `AI_EVAL_SET` | `smoke` (PRs) or `full` (nightly) |
+| `AI_EVAL_JUDGE_MODEL` / `AI_EVAL_APP_MODEL` / `AI_EVAL_EMBEDDING_MODEL` | Swap models without editing files |
+| `AI_EVAL_CONFIG` | Use a different config file |
+
+Tips:
+
+- **Judge model:** use the strongest one you can afford, and keep it fixed so scores stay comparable over time.
+- **Model availability:** providers change which models they serve. Check https://huggingface.co/inference/models, and change the model if a run fails with "model not supported".
+
+## Cost and speed
+
+- **What a run costs:** each metric makes 1–3 judge calls. The smoke set (8 cases) makes roughly 60–80 calls and takes a few minutes. The full set is about 2–3 times that.
+- **Free credit:** Hugging Face gives accounts a small monthly Inference Providers credit. Beyond that, use is pay-as-you-go and billed to the token's account. Use `bill_to` in `InferenceClient` to bill an HF org instead.
+- **Keeping cost down:** PRs run the smoke set and the nightly run uses the full set. Unit tests always run first and cost nothing.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| All eval tests skipped | `HF_TOKEN` isn't set (or isn't passed to a fork PR, which is expected) |
+| `model ... is not supported by provider` | Pick another model, or set `provider:` explicitly, in `ai-eval.config.yaml` |
+| 429 / rate limit | Retried automatically. If it persists, lower the case count or upgrade the HF plan |
+| Judge scores look random | Use a bigger judge model. Small judges produce unreliable JSON and verdicts |
+| Agent scores 0 on tool correctness | The app model may be too small for tool calling. Try a 7B+ instruct model |

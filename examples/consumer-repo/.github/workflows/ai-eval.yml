@@ -1,0 +1,23 @@
+# Copy into another repo as .github/workflows/ai-eval.yml
+name: AI eval
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ai-eval:
+    uses: K11-Software-Solutions/ai-eval-framework/.github/workflows/reusable-ai-eval.yml@v1
+    with:
+      tests-path: tests/ai_eval
+      requirements-file: requirements.txt # your app's own dependencies
+      eval-set: ${{ github.event_name == 'schedule' && 'full' || 'smoke' }}
+    secrets:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      # FRAMEWORK_TOKEN: ${{ secrets.AI_EVAL_FRAMEWORK_TOKEN }}  # only if the framework repo is private

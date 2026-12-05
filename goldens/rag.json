@@ -1,0 +1,29 @@
+[
+  {
+    "id": "refund-window",
+    "smoke": true,
+    "input": "What is the refund window?",
+    "expected_output": "Items can be returned for a full refund within 30 days of delivery."
+  },
+  {
+    "id": "late-return",
+    "smoke": true,
+    "input": "I want to return something 45 days after it arrived. What do I get?",
+    "expected_output": "50% store credit, because returns between 31 and 60 days get store credit."
+  },
+  {
+    "id": "express-cost-speed",
+    "input": "How much is express shipping and how fast is it?",
+    "expected_output": "Express shipping costs $15 and arrives in 1-2 business days."
+  },
+  {
+    "id": "damaged-item",
+    "input": "My item arrived damaged, what should I do?",
+    "expected_output": "Report the damage within 7 days with a photo to get a free replacement or a full refund."
+  },
+  {
+    "id": "unknown-answer",
+    "input": "Do you ship to Mars?",
+    "expected_output": "The assistant says it doesn't know, because the policies don't cover it."
+  }
+]

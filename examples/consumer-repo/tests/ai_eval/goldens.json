@@ -1,0 +1,8 @@
+[
+  {
+    "id": "example-question",
+    "smoke": true,
+    "input": "A real question your users ask",
+    "expected_output": "What a correct answer must say"
+  }
+]

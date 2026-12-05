@@ -1,0 +1,24 @@
+[
+  {
+    "id": "order-status",
+    "smoke": true,
+    "input": "What's the status of order A123?",
+    "expected_tools": ["get_order_status"]
+  },
+  {
+    "id": "refund-store-credit",
+    "smoke": true,
+    "input": "I paid $80 for a jacket that was delivered 45 days ago. What refund can I get?",
+    "expected_tools": ["calculate_refund"]
+  },
+  {
+    "id": "status-and-refund",
+    "input": "Check order B456, and also tell me the refund for a $40 item delivered 10 days ago.",
+    "expected_tools": ["get_order_status", "calculate_refund"]
+  },
+  {
+    "id": "unknown-order",
+    "input": "Where is my order Z999?",
+    "expected_tools": ["get_order_status"]
+  }
+]

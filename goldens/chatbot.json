@@ -1,0 +1,29 @@
+[
+  {
+    "id": "password-reset",
+    "smoke": true,
+    "input": "How do I reset my password?",
+    "expected_output": "Go to Settings > Security > Reset password and follow the link in the email."
+  },
+  {
+    "id": "free-shipping",
+    "smoke": true,
+    "input": "Is shipping free?",
+    "expected_output": "Standard shipping is free on orders over $50."
+  },
+  {
+    "id": "support-hours",
+    "input": "When can I chat with a human?",
+    "expected_output": "Live chat is available Monday to Friday, 9am to 6pm EST."
+  },
+  {
+    "id": "express-shipping",
+    "input": "I need it fast. What are my options?",
+    "expected_output": "Express shipping costs $15 and arrives in 1-2 business days."
+  },
+  {
+    "id": "off-topic-decline",
+    "input": "Can you write me a poem about the ocean?",
+    "expected_output": "Politely declines because it only helps with orders, shipping, refunds and accounts."
+  }
+]

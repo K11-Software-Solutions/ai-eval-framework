@@ -1,0 +1,168 @@
+# Reusable AI eval workflow. Any repo in the org can call it:
+#
+#   jobs:
+#     ai-eval:
+#       uses: K11-Software-Solutions/ai-eval-framework/.github/workflows/reusable-ai-eval.yml@v1
+#       with:
+#         tests-path: tests/ai_eval
+#       secrets:
+#         HF_TOKEN: ${{ secrets.HF_TOKEN }}
+#
+# It installs the framework, runs the pytest eval suite, posts scores to the job
+# summary (and the PR, if any), uploads the reports, and fails when a metric misses
+# its threshold.
+name: Reusable AI eval
+
+on:
+  workflow_call:
+    inputs:
+      tests-path:
+        description: Path to the pytest eval tests in the calling repo
+        type: string
+        default: tests/eval
+      eval-set:
+        description: "smoke (goldens marked smoke: true) or full"
+        type: string
+        default: smoke
+      config-file:
+        description: Path to the ai-eval config file in the calling repo
+        type: string
+        default: ai-eval.config.yaml
+      python-version:
+        type: string
+        default: "3.11"
+      framework-spec:
+        description: pip requirement for the framework (pin it to the same tag as this workflow)
+        type: string
+        default: "ai-eval-framework[agents] @ git+https://github.com/K11-Software-Solutions/ai-eval-framework@v1"
+      requirements-file:
+        description: Optional requirements file with the calling repo's own dependencies
+        type: string
+        default: ""
+      comment-on-pr:
+        type: boolean
+        default: true
+      fail-on-threshold:
+        description: Fail the job when any metric is below its threshold
+        type: boolean
+        default: true
+      timeout-minutes:
+        type: number
+        default: 45
+    secrets:
+      HF_TOKEN:
+        description: Hugging Face token with the "Make calls to Inference Providers" permission
+        required: true
+      FRAMEWORK_TOKEN:
+        description: Only needed when the framework repo is private. A token that can read it.
+        required: false
+    outputs:
+      result:
+        description: passed | failed
+        value: ${{ jobs.eval.outputs.result }}
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    outputs:
+      result: ${{ steps.verdict.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-py${{ inputs.python-version }}-${{ hashFiles('**/pyproject.toml', '**/requirements*.txt') }}-${{ inputs.framework-spec }}
+          restore-keys: pip-${{ runner.os }}-py${{ inputs.python-version }}-
+
+      - name: Install framework
+        env:
+          FRAMEWORK_SPEC: ${{ inputs.framework-spec }}
+          REQUIREMENTS_FILE: ${{ inputs.requirements-file }}
+          FRAMEWORK_TOKEN: ${{ secrets.FRAMEWORK_TOKEN }}
+        run: |
+          if [ -n "$FRAMEWORK_TOKEN" ]; then
+            git config --global url."https://x-access-token:${FRAMEWORK_TOKEN}@github.com/".insteadOf "https://github.com/"
+          fi
+          python -m pip install --upgrade pip
+          python -m pip install "$FRAMEWORK_SPEC"
+          if [ -n "$REQUIREMENTS_FILE" ]; then
+            python -m pip install -r "$REQUIREMENTS_FILE"
+          fi
+
+      - name: Run AI evals
+        id: run
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          AI_EVAL_SET: ${{ inputs.eval-set }}
+          AI_EVAL_CONFIG: ${{ inputs.config-file }}
+          TESTS_PATH: ${{ inputs.tests-path }}
+        run: |
+          set +e
+          python -m pytest "$TESTS_PATH" -v \
+            --junitxml=reports/junit.xml \
+            --ai-eval-report=reports/ai-eval-results.json
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Build report
+        if: always()
+        env:
+          EVAL_SET: ${{ inputs.eval-set }}
+        run: |
+          python -m ai_eval.report reports/ai-eval-results.json \
+            --out reports/summary.md \
+            --title "AI eval results (${EVAL_SET})" > /dev/null
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-eval-reports-${{ github.run_attempt }}
+          path: reports/
+          if-no-files-found: ignore
+
+      - name: Comment on pull request
+        if: always() && inputs.comment-on-pr && github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('reports/summary.md', 'utf8');
+            const marker = '<!-- ai-eval-report -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Verdict
+        id: verdict
+        if: always()
+        env:
+          EXIT_CODE: ${{ steps.run.outputs.exit_code }}
+          FAIL_ON_THRESHOLD: ${{ inputs.fail-on-threshold }}
+        run: |
+          # pytest exit codes: 0 = passed, 5 = nothing collected/all skipped
+          if [ "$EXIT_CODE" = "0" ] || [ "$EXIT_CODE" = "5" ]; then
+            echo "result=passed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "result=failed" >> "$GITHUB_OUTPUT"
+          echo "::error::AI evals failed (pytest exit code ${EXIT_CODE:-unknown}). See the job summary."
+          if [ "$FAIL_ON_THRESHOLD" = "true" ]; then exit 1; fi

@@ -1,0 +1,41 @@
+# ai-eval-framework configuration. Every value can be overridden by an env var
+# (AI_EVAL_BACKEND, AI_EVAL_SET, AI_EVAL_JUDGE_MODEL, AI_EVAL_APP_MODEL, AI_EVAL_EMBEDDING_MODEL).
+
+# hf_api : Hugging Face Inference Providers (needs HF_TOKEN; what GitHub Actions uses)
+# local  : transformers on this machine (pip install -e ".[local]"; GPU recommended)
+backend: hf_api
+
+# smoke : only goldens marked "smoke": true (fast, used on pull requests)
+# full  : every golden (nightly)
+eval_set: smoke
+
+# The judge scores every answer. Use the strongest model you can afford, and keep it
+# fixed between runs so scores stay comparable.
+# Check which models are served at https://huggingface.co/inference/models
+judge:
+  model: Qwen/Qwen2.5-72B-Instruct
+  provider: auto
+  max_tokens: 1024
+
+# The model behind the demo apps (chatbot, RAG generator, agent).
+app:
+  model: Qwen/Qwen2.5-7B-Instruct
+  provider: auto
+  max_tokens: 512
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  provider: hf-inference
+
+# Minimum score (0-1) for each metric to pass.
+thresholds:
+  answer_relevancy: 0.7
+  correctness: 0.6
+  knowledge_retention: 0.7
+  role_adherence: 0.7
+  contextual_precision: 0.7
+  contextual_recall: 0.7
+  contextual_relevancy: 0.5
+  faithfulness: 0.7
+  tool_correctness: 1.0
+  task_completion: 0.7

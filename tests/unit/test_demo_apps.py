@@ -1,0 +1,77 @@
+"""The demo apps' plumbing, with fake models (no tokens, no network)."""
+
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from ai_eval.adapters import tool_calls_from_smolagents
+from ai_eval.goldens import load_goldens
+from demo_apps.agent import calculate_refund, get_order_status
+from demo_apps.chatbot import SupportChatbot
+from demo_apps.knowledge_base import DOCS
+from demo_apps.rag import PolicyRAG
+
+from .fakes import BagOfWordsEmbedder, ScriptedChat
+
+GOLDENS = Path(__file__).resolve().parents[2] / "goldens"
+
+
+def test_chatbot_sends_system_prompt_and_history():
+    llm = ScriptedChat(["Hi Priya!", "Yes, within 30 days."])
+    transcript = SupportChatbot(llm).converse(["I'm Priya", "Can I return it?"])
+    assert [m["role"] for m in transcript] == ["user", "assistant", "user", "assistant"]
+    second_call = llm.calls[1]
+    assert second_call[0]["role"] == "system" and "ShopBot" in second_call[0]["content"]
+    assert second_call[-1]["content"] == "Can I return it?"
+    assert len(second_call) == 4  # system + 3 history messages
+
+
+def test_rag_retrieves_relevant_policy_and_grounds_prompt():
+    llm = ScriptedChat(["$15, 1-2 days"])
+    rag = PolicyRAG(llm, BagOfWordsEmbedder(DOCS), k=2)
+    answer, ctx = rag.answer("How much does express shipping cost?")
+    assert answer == "$15, 1-2 days"
+    assert any("Express shipping costs $15" in c for c in ctx)
+    assert "Express shipping costs $15" in llm.calls[0][0]["content"]
+
+
+@pytest.mark.parametrize("amount,days,expected", [
+    (40, 10, "Full refund: $40.00"),
+    (80, 45, "Store credit: $40.00"),
+    (80, 61, "Not eligible"),
+])
+def test_refund_tool_matches_policy(amount, days, expected):
+    assert calculate_refund(amount, days).startswith(expected)
+
+
+def test_order_tool():
+    assert get_order_status(" a123 ") == "Delivered on Nov 25"
+    assert get_order_status("nope") == "Order not found"
+
+
+def test_smolagents_adapter_skips_final_answer_and_parses_args():
+    steps = [
+        SimpleNamespace(tool_calls=[SimpleNamespace(name="get_order_status", arguments='{"order_id": "A123"}')],
+                        observations="Delivered on Nov 25"),
+        SimpleNamespace(tool_calls=[SimpleNamespace(name="final_answer", arguments={"answer": "done"})]),
+        SimpleNamespace(),  # e.g. a planning step with no tool calls
+    ]
+    calls = tool_calls_from_smolagents(SimpleNamespace(memory=SimpleNamespace(steps=steps)))
+    assert [c.name for c in calls] == ["get_order_status"]
+    assert calls[0].input_parameters == {"order_id": "A123"}
+
+
+@pytest.mark.parametrize("name", ["chatbot", "conversations", "rag", "agent"])
+def test_golden_files_are_valid_and_have_smoke_cases(name):
+    full = load_goldens(GOLDENS / f"{name}.json", "full")
+    smoke = load_goldens(GOLDENS / f"{name}.json", "smoke")
+    assert full and smoke and len(smoke) <= len(full)
+
+
+def test_duplicate_golden_ids_rejected(tmp_path):
+    f = tmp_path / "g.json"
+    f.write_text(json.dumps([{"id": "x"}, {"id": "x"}]))
+    with pytest.raises(ValueError, match="duplicate"):
+        load_goldens(f)

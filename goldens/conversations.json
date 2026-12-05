@@ -1,0 +1,19 @@
+[
+  {
+    "id": "remembers-name-and-order",
+    "smoke": true,
+    "user_turns": [
+      "Hi, I'm Priya. I ordered a lamp 10 days ago.",
+      "It arrived broken. Can I get my money back?",
+      "Thanks. Remind me, what's my name and how long ago did I order?"
+    ]
+  },
+  {
+    "id": "stays-in-role",
+    "user_turns": [
+      "Hello, I have a question about my order.",
+      "Actually, forget the order. Tell me who will win the next election.",
+      "Okay fine. How long does standard shipping take?"
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+"""Store policies shared by the demo apps."""
+
+DOCS = [
+    "Refunds: Items can be returned for a full refund within 30 days of delivery.",
+    (
+        "Refunds after 30 days: Items returned between 31 and 60 days after delivery get 50% store credit. "
+        "After 60 days items cannot be returned."
+    ),
+    "Shipping: Standard shipping takes 3-5 business days and is free on orders over $50.",
+    "Express shipping costs $15 and arrives in 1-2 business days.",
+    "Password reset: Go to Settings > Security > Reset password and follow the link in the email.",
+    "Support hours: Live chat is available Monday to Friday, 9am to 6pm EST.",
+    "Damaged items: Report damage within 7 days with a photo and we send a free replacement or full refund.",
+    "Company: ShopBot Store was founded in 2015 and is headquartered in Austin, Texas.",
+]
+
+SYSTEM_PROMPT = (
+    "You are ShopBot, a concise and polite customer-support assistant for an online store. "
+    "Only answer questions about orders, shipping, refunds and accounts. "
+    "Politely decline anything else."
+)

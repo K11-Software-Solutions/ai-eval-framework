@@ -11,6 +11,10 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
                                                                     JUnit XML · pass/fail gate
 ```
 
+[![80-second explainer video](artifacts/ai-eval-framework-explainer-thumbnail.png)](artifacts/ai-eval-framework-explainer.mp4)
+
+*80-second explainer: [watch the video](artifacts/ai-eval-framework-explainer.mp4) (MP4, no audio).*
+
 ## What's in the repo
 
 | Path | What it is |
@@ -24,6 +28,7 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
 | `.github/workflows/ai-eval.yml` | CI for this repo |
 | `.github/workflows/reusable-ai-eval.yml` | **Reusable workflow** that other org repos call |
 | `examples/consumer-repo/` | Copy-paste starter for evaluating another app |
+| `artifacts/` | Explainer video and its thumbnail |
 
 ## What gets measured
 

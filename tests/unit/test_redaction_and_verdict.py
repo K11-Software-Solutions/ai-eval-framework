@@ -126,8 +126,11 @@ def test_cli_exit_codes_and_github_output(tmp_path, monkeypatch):
     assert report.main([*args, "--exit-with-verdict"]) == 1
 
     results.write_text(json.dumps([_row(error="Timeout")]))
-    assert report.main([*args, "--exit-with-verdict"]) == 2
+    verdict_file = tmp_path / "out" / "verdict.json"
+    assert report.main([*args, "--exit-with-verdict", "--verdict-file", str(verdict_file)]) == 2
     assert "result=error" in gh_out.read_text()
+    v = json.loads(verdict_file.read_text())
+    assert v["result"] == "error" and v["code"] == 2 and v["cases"] == 1 and v["failed_cases"] == 1
 
 
 def test_error_status_shown_in_markdown():

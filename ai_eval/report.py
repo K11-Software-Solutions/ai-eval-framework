@@ -144,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pytest-exit-code", type=int, help="pytest's exit code for the run")
     p.add_argument("--exit-with-verdict", action="store_true",
                    help="Exit 0 passed / 1 quality failed / 2 error instead of always 0")
+    p.add_argument("--verdict-file", help="Also write the verdict as JSON here")
     args = p.parse_args(argv)
 
     path = Path(args.results)
@@ -159,6 +160,15 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(md, encoding="utf-8")
     print(md)
+
+    if args.verdict_file:
+        cases = {(r["suite"], r["case_id"]) for r in results}
+        failed = {(r["suite"], r["case_id"]) for r in results if not r["passed"]}
+        Path(args.verdict_file).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.verdict_file).write_text(json.dumps({
+            "result": verdict.label, "code": verdict.code, "message": verdict.message,
+            "cases": len(cases), "failed_cases": len(failed), "metric_checks": len(results),
+        }, indent=2), encoding="utf-8")
 
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:

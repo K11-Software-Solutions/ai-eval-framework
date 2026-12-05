@@ -153,8 +153,13 @@ def make_agent_model(spec: ModelSpec, backend: str):
             from smolagents import InferenceClientModel
         except ImportError:  # smolagents < 1.14
             from smolagents import HfApiModel as InferenceClientModel
+        # smolagents asks for tool_choice="required". Some providers (e.g. Groq) then reject
+        # the request outright when the model answers without a tool. "auto" lets the agent
+        # handle that step itself, so a model that skips a needed tool shows up as a low
+        # Tool Correctness score (quality) instead of a provider error.
         return InferenceClientModel(model_id=spec.model, provider=spec.provider,
-                                    token=hf_token(), max_tokens=spec.max_tokens, temperature=0.0)
+                                    token=hf_token(), max_tokens=spec.max_tokens, temperature=0.0,
+                                    tool_choice="auto")
     from smolagents import TransformersModel
 
     return TransformersModel(model_id=spec.model, device_map="auto", max_new_tokens=spec.max_tokens)

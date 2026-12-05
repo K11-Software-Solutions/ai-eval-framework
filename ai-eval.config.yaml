@@ -16,16 +16,19 @@ redact_outputs: false
 # The judge scores every answer. Use the strongest model you can afford, and keep it
 # fixed between runs so scores stay comparable.
 # Check which models are served at https://huggingface.co/inference/models
+# (a model with no live provider fails every call with `model_not_supported`).
+# Prefer a judge from a different model family than the app, to avoid self-preference.
 judge:
-  model: Qwen/Qwen2.5-72B-Instruct
+  model: Qwen/Qwen3-235B-A22B-Instruct-2507
   provider: auto
   max_tokens: 1024
 
-# The model behind the demo apps (chatbot, RAG generator, agent).
+# The model behind the demo apps (chatbot, RAG generator, agent). Needs tool calling.
+# gpt-oss reasons before answering, so leave room in max_tokens.
 app:
-  model: Qwen/Qwen2.5-7B-Instruct
+  model: openai/gpt-oss-20b
   provider: auto
-  max_tokens: 512
+  max_tokens: 1024
 
 embedding:
   model: sentence-transformers/all-MiniLM-L6-v2

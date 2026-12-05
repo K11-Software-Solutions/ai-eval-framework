@@ -156,6 +156,7 @@ jobs:
             --out reports/summary.md \
             --junit reports/junit.xml \
             --pytest-exit-code "$PYTEST_EXIT_CODE" \
+            --verdict-file reports/verdict.json \
             --title "AI eval results (${EVAL_SET})" > /dev/null
           cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
 

@@ -51,6 +51,22 @@ def test_order_tool():
     assert get_order_status("nope") == "Order not found"
 
 
+def test_agent_model_does_not_force_tool_calls(monkeypatch):
+    """Providers like Groq reject tool_choice=required when the model answers without a tool."""
+    from smolagents import tool
+
+    from ai_eval.config import ModelSpec
+    from ai_eval.models import make_agent_model
+
+    monkeypatch.setenv("HF_TOKEN", "hf_dummy")
+    model = make_agent_model(ModelSpec("openai/gpt-oss-20b"), "hf_api")
+    kwargs = model._prepare_completion_kwargs(
+        messages=[{"role": "user", "content": [{"type": "text", "text": "hi"}]}],
+        tools_to_call_from=[tool(get_order_status)], model=model.model_id,
+    )
+    assert kwargs["tool_choice"] == "auto"
+
+
 def test_smolagents_adapter_skips_final_answer_and_parses_args():
     steps = [
         SimpleNamespace(tool_calls=[SimpleNamespace(name="get_order_status", arguments='{"order_id": "A123"}')],

@@ -49,8 +49,8 @@ class Config:
     backend: str = "hf_api"
     eval_set: str = "smoke"
     redact_outputs: bool = False
-    judge: ModelSpec = ModelSpec("Qwen/Qwen2.5-72B-Instruct", max_tokens=1024)
-    app: ModelSpec = ModelSpec("Qwen/Qwen2.5-7B-Instruct")
+    judge: ModelSpec = ModelSpec("Qwen/Qwen3-235B-A22B-Instruct-2507", max_tokens=1024)
+    app: ModelSpec = ModelSpec("openai/gpt-oss-20b", max_tokens=1024)
     embedding: ModelSpec = ModelSpec("sentence-transformers/all-MiniLM-L6-v2", provider="hf-inference")
     thresholds: dict = field(default_factory=lambda: dict(DEFAULT_THRESHOLDS))
 

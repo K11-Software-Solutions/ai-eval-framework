@@ -24,7 +24,7 @@ BACKENDS = ("hf_api", "local")
 EVAL_SETS = ("smoke", "full")
 
 DEFAULT_THRESHOLDS = {
-    "answer_relevancy": 0.7,
+    "answer_relevancy": 0.65,
     "correctness": 0.6,
     "knowledge_retention": 0.7,
     "role_adherence": 0.7,

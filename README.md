@@ -15,6 +15,8 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
 
 *80-second explainer: [watch the video](artifacts/ai-eval-framework-explainer.mp4) (MP4, no audio).*
 
+⭐ **Find it useful? [Star the repo](https://github.com/K11-Software-Solutions/ai-eval-framework)** so other teams can find it too.
+
 ## What's in the repo
 
 | Path | What it is |
@@ -182,6 +184,14 @@ Tips:
 | 429 / rate limit | Retried automatically. If it persists, lower the case count or upgrade the HF plan |
 | Judge scores look random | Use a bigger judge model. Small judges produce unreliable JSON and verdicts |
 | Agent scores 0 on tool correctness | The app model may be too small for tool calling. Try a 7B+ instruct model |
+
+## Contributing
+
+Contributions are welcome: bug reports, new golden cases, metric presets and docs fixes. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the checks to run and PR guidelines.
+
+## Support the project
+
+If ai-eval-framework saves you time, **[give it a ⭐ on GitHub](https://github.com/K11-Software-Solutions/ai-eval-framework)**. Stars help other teams find it, and tell us it's worth building more.
 
 ## License
 

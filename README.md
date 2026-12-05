@@ -75,6 +75,16 @@ Each run produces:
 - A score table in the **job summary**, also posted as one PR comment that is updated on each run.
 - `reports/` artifacts: `junit.xml`, `ai-eval-results.json` (every score and the judge's reasoning), and `summary.md`.
 
+## Demo results history
+
+Scheduled, manual and `main` runs add their scores to the **[`demo-results`](../../tree/demo-results)** branch. Pull-request runs don't.
+
+- **`README.md`:** an index of every run, newest first, with its verdict, failed cases, commit and a link to the Actions run.
+- **`latest/`:** the most recent run.
+- **`runs/<time>_<set>_<run id>/`:** each run's `summary.md`, `ai-eval-results.json` (every score and the judge's reasoning) and `verdict.json`.
+
+Runs that recorded no scores are skipped, for example when the evals were skipped or errored before any metric ran. The branch keeps nightly commits out of `main`'s history. The demo data is made up, so nothing sensitive is published.
+
 ## Running locally
 
 ```bash
@@ -162,7 +172,8 @@ Tips:
 |---|---|
 | Verdict is `error` with `HfHubHTTPError` / `Timeout` | The provider or judge is unavailable. Re-run, or switch provider or model in the config |
 | All eval tests skipped | `HF_TOKEN` isn't set (or isn't passed to a fork PR, which is expected) |
-| `model ... is not supported by provider` | Pick another model, or set `provider:` explicitly, in `ai-eval.config.yaml` |
+| `model ... is not supported by any provider you have enabled` | No provider serves that model right now. Pick one listed at https://huggingface.co/inference/models, or set `provider:` explicitly, in `ai-eval.config.yaml` |
+| `402 Payment Required` · "Purchase pre-paid credits" | The HF account behind `HF_TOKEN` has no Inference Providers credit left. Add prepaid credits or subscribe to PRO. Every model call fails until then |
 | 429 / rate limit | Retried automatically. If it persists, lower the case count or upgrade the HF plan |
 | Judge scores look random | Use a bigger judge model. Small judges produce unreliable JSON and verdicts |
 | Agent scores 0 on tool correctness | The app model may be too small for tool calling. Try a 7B+ instruct model |

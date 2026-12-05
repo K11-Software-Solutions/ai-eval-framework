@@ -9,6 +9,10 @@ backend: hf_api
 # full  : every golden (nightly)
 eval_set: smoke
 
+# true: record only case ids, scores and content hashes (no inputs, answers or judge
+# reasons). Use it for real user data, especially in public repos. The demo data is made up.
+redact_outputs: false
+
 # The judge scores every answer. Use the strongest model you can afford, and keep it
 # fixed between runs so scores stay comparable.
 # Check which models are served at https://huggingface.co/inference/models

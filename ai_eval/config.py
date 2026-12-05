@@ -8,6 +8,7 @@ Precedence (highest first): env vars > config file > built-in defaults.
     AI_EVAL_APP_MODEL         model id used by the apps under test
     AI_EVAL_EMBEDDING_MODEL   embedding model id
     AI_EVAL_SET               smoke | full
+    AI_EVAL_REDACT            true | false: keep inputs, answers and judge reasons out of results
 """
 
 from __future__ import annotations
@@ -47,6 +48,7 @@ class ModelSpec:
 class Config:
     backend: str = "hf_api"
     eval_set: str = "smoke"
+    redact_outputs: bool = False
     judge: ModelSpec = ModelSpec("Qwen/Qwen2.5-72B-Instruct", max_tokens=1024)
     app: ModelSpec = ModelSpec("Qwen/Qwen2.5-7B-Instruct")
     embedding: ModelSpec = ModelSpec("sentence-transformers/all-MiniLM-L6-v2", provider="hf-inference")
@@ -54,6 +56,17 @@ class Config:
 
     def threshold(self, metric: str) -> float:
         return float(self.thresholds.get(metric, DEFAULT_THRESHOLDS.get(metric, 0.5)))
+
+
+def _bool(value, name: str) -> bool:
+    if isinstance(value, bool):
+        return value
+    s = str(value).strip().lower()
+    if s in {"1", "true", "yes", "on"}:
+        return True
+    if s in {"0", "false", "no", "off"}:
+        return False
+    raise ValueError(f"{name} must be true or false, got {value!r}")
 
 
 def _spec(raw: dict | None, default: ModelSpec) -> ModelSpec:
@@ -75,6 +88,7 @@ def load_config(path: str | os.PathLike | None = None) -> Config:
     cfg = Config(
         backend=raw.get("backend", d.backend),
         eval_set=raw.get("eval_set", d.eval_set),
+        redact_outputs=_bool(raw.get("redact_outputs", d.redact_outputs), "redact_outputs"),
         judge=_spec(raw.get("judge"), d.judge),
         app=_spec(raw.get("app"), d.app),
         embedding=_spec(raw.get("embedding"), d.embedding),
@@ -86,6 +100,8 @@ def load_config(path: str | os.PathLike | None = None) -> Config:
         cfg = replace(cfg, backend=env["AI_EVAL_BACKEND"])
     if env.get("AI_EVAL_SET"):
         cfg = replace(cfg, eval_set=env["AI_EVAL_SET"])
+    if env.get("AI_EVAL_REDACT"):
+        cfg = replace(cfg, redact_outputs=_bool(env["AI_EVAL_REDACT"], "AI_EVAL_REDACT"))
     if env.get("AI_EVAL_JUDGE_MODEL"):
         cfg = replace(cfg, judge=replace(cfg.judge, model=env["AI_EVAL_JUDGE_MODEL"]))
     if env.get("AI_EVAL_APP_MODEL"):

@@ -1,4 +1,4 @@
-# Reusable AI eval workflow. Any repo in the org can call it:
+# Reusable AI eval workflow. Any repo can call it:
 #
 #   jobs:
 #     ai-eval:
@@ -9,8 +9,8 @@
 #         HF_TOKEN: ${{ secrets.HF_TOKEN }}
 #
 # It installs the framework, runs the pytest eval suite, posts scores to the job
-# summary (and the PR, if any), uploads the reports, and fails when a metric misses
-# its threshold.
+# summary (and the PR, if any), uploads the reports, and sets a verdict:
+#   passed | failed (a metric missed its threshold) | error (the run could not judge quality)
 name: Reusable AI eval
 
 on:
@@ -32,18 +32,25 @@ on:
         type: string
         default: "3.11"
       framework-spec:
-        description: pip requirement for the framework (pin it to the same tag as this workflow)
+        description: pip requirement for the framework (pin it to the same ref as this workflow)
         type: string
         default: "ai-eval-framework[agents] @ git+https://github.com/K11-Software-Solutions/ai-eval-framework@v1"
       requirements-file:
         description: Optional requirements file with the calling repo's own dependencies
         type: string
         default: ""
+      redact-outputs:
+        description: >-
+          Keep inputs, answers and judge reasons out of logs, the job summary, the PR comment
+          and artifacts (ids, scores and a content hash only). auto = redact when the
+          calling repo is public.
+        type: string
+        default: auto
       comment-on-pr:
         type: boolean
         default: true
       fail-on-threshold:
-        description: Fail the job when any metric is below its threshold
+        description: Fail the job when a metric is below its threshold. Errors always fail.
         type: boolean
         default: true
       timeout-minutes:
@@ -58,7 +65,7 @@ on:
         required: false
     outputs:
       result:
-        description: passed | failed
+        description: passed | failed | error
         value: ${{ jobs.eval.outputs.result }}
 
 permissions:
@@ -70,16 +77,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout-minutes }}
     outputs:
-      result: ${{ steps.verdict.outputs.result }}
+      result: ${{ steps.report.outputs.result || 'error' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ inputs.python-version }}
 
       - name: Cache pip
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pip
           key: pip-${{ runner.os }}-py${{ inputs.python-version }}-${{ hashFiles('**/pyproject.toml', '**/requirements*.txt') }}-${{ inputs.framework-spec }}
@@ -99,6 +108,25 @@ jobs:
           if [ -n "$REQUIREMENTS_FILE" ]; then
             python -m pip install -r "$REQUIREMENTS_FILE"
           fi
+          git config --global --unset-all url."https://x-access-token:${FRAMEWORK_TOKEN}@github.com/".insteadOf || true
+
+      - name: Decide redaction
+        id: redact
+        env:
+          REDACT: ${{ inputs.redact-outputs }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$REDACT" in
+            true|false) value="$REDACT" ;;
+            auto)
+              visibility=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .visibility 2>/dev/null || echo unknown)
+              # Private/internal: leave it to redact_outputs in the config file (default false).
+              if [ "$visibility" = "private" ] || [ "$visibility" = "internal" ]; then value=""; else value=true; fi
+              echo "Repository visibility: $visibility" ;;
+            *) echo "::error::redact-outputs must be auto, true or false (got '$REDACT')"; exit 2 ;;
+          esac
+          echo "Redact outputs: ${value:-from config file}"
+          echo "value=$value" >> "$GITHUB_OUTPUT"
 
       - name: Run AI evals
         id: run
@@ -106,27 +134,34 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           AI_EVAL_SET: ${{ inputs.eval-set }}
           AI_EVAL_CONFIG: ${{ inputs.config-file }}
+          AI_EVAL_REDACT: ${{ steps.redact.outputs.value }}
           TESTS_PATH: ${{ inputs.tests-path }}
         run: |
+          # With redaction on, keep failure messages and tracebacks out of the public log.
+          if [ "$AI_EVAL_REDACT" = "true" ]; then detail="--tb=no"; else detail="--tb=short"; fi
           set +e
-          python -m pytest "$TESTS_PATH" -v \
+          python -m pytest "$TESTS_PATH" -v $detail \
             --junitxml=reports/junit.xml \
             --ai-eval-report=reports/ai-eval-results.json
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
-      - name: Build report
+      - name: Build report and verdict
+        id: report
         if: always()
         env:
           EVAL_SET: ${{ inputs.eval-set }}
+          PYTEST_EXIT_CODE: ${{ steps.run.outputs.exit_code || '2' }}
         run: |
           python -m ai_eval.report reports/ai-eval-results.json \
             --out reports/summary.md \
+            --junit reports/junit.xml \
+            --pytest-exit-code "$PYTEST_EXIT_CODE" \
             --title "AI eval results (${EVAL_SET})" > /dev/null
           cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ai-eval-reports-${{ github.run_attempt }}
           path: reports/
@@ -135,7 +170,7 @@ jobs:
       - name: Comment on pull request
         if: always() && inputs.comment-on-pr && github.event_name == 'pull_request'
         continue-on-error: true
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -152,17 +187,18 @@ jobs:
             }
 
       - name: Verdict
-        id: verdict
         if: always()
         env:
-          EXIT_CODE: ${{ steps.run.outputs.exit_code }}
+          RESULT: ${{ steps.report.outputs.result || 'error' }}
           FAIL_ON_THRESHOLD: ${{ inputs.fail-on-threshold }}
         run: |
-          # pytest exit codes: 0 = passed, 5 = nothing collected/all skipped
-          if [ "$EXIT_CODE" = "0" ] || [ "$EXIT_CODE" = "5" ]; then
-            echo "result=passed" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "result=failed" >> "$GITHUB_OUTPUT"
-          echo "::error::AI evals failed (pytest exit code ${EXIT_CODE:-unknown}). See the job summary."
-          if [ "$FAIL_ON_THRESHOLD" = "true" ]; then exit 1; fi
+          case "$RESULT" in
+            passed)
+              echo "AI evals passed." ;;
+            failed)
+              echo "::error title=AI eval quality gate::A metric scored below its threshold. See the job summary."
+              if [ "$FAIL_ON_THRESHOLD" = "true" ]; then exit 1; fi ;;
+            *)
+              echo "::error title=AI eval error::The run could not judge quality (judge/provider/config problem). See the job summary."
+              exit 2 ;;
+          esac

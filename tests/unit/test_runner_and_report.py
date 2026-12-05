@@ -56,7 +56,8 @@ def test_report_summarises_pass_and_fail():
         runner.check(_tool_case([], ["a"]), [_tool_metric()], suite="agent", case_id="bad")
     md = render(runner.RESULTS)
     assert md.startswith(MARKER)
-    assert "1 of 2 cases failed" in md
+    assert "❌ FAILED**: 1 case(s) scored below threshold" in md
+    assert "2 cases · 2 metric checks" in md
     assert "| Tool Correctness | 0.50 | 1.0 | ❌ 1/2 |" in md
     assert "`bad`" in md
 

@@ -23,7 +23,7 @@ def test_file_then_env_overrides(tmp_path, monkeypatch):
     assert cfg.app.model == "my/app"
     assert cfg.eval_set == "full"
     assert cfg.threshold("faithfulness") == 0.9
-    assert cfg.threshold("answer_relevancy") == 0.7  # untouched defaults survive
+    assert cfg.threshold("answer_relevancy") == 0.65  # untouched defaults survive
 
 
 def test_rejects_unknown_backend(tmp_path, monkeypatch):

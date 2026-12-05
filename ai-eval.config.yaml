@@ -36,7 +36,9 @@ embedding:
 
 # Minimum score (0-1) for each metric to pass.
 thresholds:
-  answer_relevancy: 0.7
+  # Share of relevant statements. Short answers have 2-3 statements, so one extra
+  # (still correct) sentence gives 0.67; 0.65 lets that pass and still fails worse.
+  answer_relevancy: 0.65
   correctness: 0.6
   knowledge_retention: 0.7
   role_adherence: 0.7

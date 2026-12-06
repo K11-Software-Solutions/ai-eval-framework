@@ -15,6 +15,8 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
 
 *80-second explainer: [watch the video](artifacts/ai-eval-framework-explainer.mp4) (MP4, no audio).*
 
+📘 **New here? Read the [user manual](artifacts/docs/USER_MANUAL.md)** for a step-by-step guide to evaluating your own app.
+
 ⭐ **Find it useful? [Star the repo](https://github.com/K11-Software-Solutions/ai-eval-framework)** so other teams can find it too.
 
 ## What's in the repo
@@ -30,7 +32,7 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
 | `.github/workflows/ai-eval.yml` | CI for this repo |
 | `.github/workflows/reusable-ai-eval.yml` | **Reusable workflow** that other org repos call |
 | `examples/consumer-repo/` | Copy-paste starter for evaluating another app |
-| `artifacts/` | Explainer video and its thumbnail |
+| `artifacts/` | Explainer video, [user manual](artifacts/docs/USER_MANUAL.md) and [screenshots](artifacts/screenshots) of the PR score comment |
 
 ## What gets measured
 
@@ -81,6 +83,8 @@ Each run produces:
 - A pass/fail check on the PR.
 - A score table in the **job summary**, also posted as one PR comment that is updated on each run.
 - `reports/` artifacts: `junit.xml`, `ai-eval-results.json` (every score and the judge's reasoning), and `summary.md`.
+
+![The AI eval score table posted as a PR comment](artifacts/screenshots/pr-3-eval-report-passed.png)
 
 ## Demo results history
 

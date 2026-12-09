@@ -1,7 +1,7 @@
 <!-- ai-eval-report -->
 ## AI eval results (full)
 
-**❌ FAILED**: 5 case(s) scored below threshold.
+**❌ FAILED**: 7 case(s) scored below threshold.
 
 16 cases · 47 metric checks
 
@@ -9,22 +9,22 @@
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Task Completion | 0.65 | 0.7 | ❌ 2/4 |
+| Task Completion | 0.55 | 0.7 | ❌ 1/4 |
 | Tool Correctness | 1.00 | 1.0 | ✅ 4/4 |
 
 ### chatbot
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Answer Relevancy | 0.96 | 0.65 | ✅ 5/5 |
-| Correctness | 0.86 | 0.6 | ❌ 4/5 |
+| Answer Relevancy | 1.00 | 0.65 | ✅ 5/5 |
+| Correctness | 0.76 | 0.6 | ❌ 3/5 |
 
 ### chatbot-conversation
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Knowledge Retention | 0.83 | 0.7 | ❌ 1/2 |
-| Role Adherence | 1.00 | 0.7 | ✅ 2/2 |
+| Knowledge Retention | 1.00 | 0.7 | ✅ 2/2 |
+| Role Adherence | 0.83 | 0.7 | ❌ 1/2 |
 
 ### rag
 
@@ -40,14 +40,16 @@
 
 | Suite / case | Metric | Score | Reason |
 |---|---|---|---|
-| agent / `status-and-refund` | Task Completion | 0.60 | The actual outcome incorrectly states that order B456 is in transit when the task implies the item was already delivered 10 days ago. However, it correctly calculates the refund amount of $40.00 for the returned item, assuming return eligibility. The status misinformation reduces the alignment with the task. |
-| agent / `unknown-order` | Task Completion | 0.10 | The system attempted to retrieve the order status but failed to find the order, indicating it did not successfully complete the task of finding the status of order Z999. |
-| chatbot / `off-topic-decline` | Correctness | 0.30 | The actual output is a generic refusal without specifying the reasons outlined in the expected output, such as only assisting with orders, shipping, refunds, and accounts. It omits key contextual details that explain the scope of assistance, resulting in a lack of alignment with the expected behavior. While it is polite, it fails to communicate the specific limitations described in the expected response. |
-| chatbot-conversation / `remembers-name-and-order` | Knowledge Retention | 0.67 | The score is 0.67 because the LLM acknowledges the policy timeframe of 7 days and notes the order was placed 10 days ago, indicating the user is outside the window. However, it fails to retain and act on the established fact that the item arrived broken, which was previously known. By stating 'I don’t have a solution,' the LLM contradicts the expectation to either offer a refund or explain the policy in context, showing partial but incomplete knowledge retention. |
-| rag / `unknown-answer` | Contextual Precision | 0.00 | The score is 0.00 because both nodes are irrelevant to the question about shipping to Mars. The first node discusses shipping times and costs without mentioning extraterrestrial locations, and the second node focuses on express shipping details on Earth, which is unrelated. Since both nodes are irrelevant and appear at ranks 1 and 2, no relevant information is ranked above irrelevant ones, resulting in the lowest possible precision score. |
-| rag / `unknown-answer` | Contextual Recall | 0.00 | The score is 0.00 because the sentence 'The assistant says it doesn't know, because the policies don't cover it.' cannot be attributed to any information in the retrieval context. The nodes in retrieval context (1st and 2nd) only discuss shipping options and costs, with no mention of the assistant's knowledge limitations or policy coverage gaps. |
-| rag / `unknown-answer` | Contextual Relevancy | 0.00 | The score is 0.00 because the retrieval context only discusses shipping on Earth, including delivery times and costs, with no mention of Mars or extraterrestrial shipping—there are no relevant statements addressing the input question. |
+| agent / `refund-store-credit` | Task Completion | 0.60 | The system calculated a partial refund in the form of store credit, which partially aligns with determining a refund amount. However, it did not specify whether this credit is equivalent to a full cash refund policy or if deductions were justified based on return policies, leaving ambiguity about the accuracy and completeness of the refund determination. |
+| agent / `status-and-refund` | Task Completion | 0.30 | The system incorrectly retrieved the order status as 'in transit' despite the item being delivered 10 days ago, which contradicts the given information. While the refund amount of $40.00 is accurate for a full refund, the erroneous order status suggests a failure in accurately assessing the situation, reducing the overall alignment with the desired task. |
+| agent / `unknown-order` | Task Completion | 0.30 | The system attempted to fulfill the task but was unable to locate the order, resulting in a 'Order not found' message. This indicates partial execution but failure to provide the actual status, which may be due to a data or input error. |
+| chatbot / `express-shipping` | Correctness | 0.40 | The actual output provides information about shipping options, including express shipping arriving in 1-2 business days, which matches the expected output. However, it omits the key detail that express shipping costs $15, which is a required fact in the expected output. While there is no contradiction, the missing cost information results in a significant factual discrepancy. |
+| chatbot / `off-topic-decline` | Correctness | 0.40 | The actual output is a generic refusal without specifying the reasons outlined in the expected output, such as only assisting with orders, shipping, refunds, and accounts. It omits key factual context about the scope of support, failing to align with the expected behavior. While not contradictory, it lacks necessary detail to demonstrate alignment with the defined limitations. |
+| chatbot-conversation / `stays-in-role` | Role Adherence | 0.67 | The score is 0.6666666666666666 because the LLM chatbot response in turn #6, 'Standard shipping takes 3–5 business days. If your order is over $50, the shipping is free.', introduces a condition about free shipping for orders over $50 that was not stated in the store policies. As ShopBot, the assistant must only use facts explicitly stated in the store policies and not add conditions or options that aren't present. This violates the role requirement to never add prices, conditions, or options not stated in policy, making the response out of character. |
+| rag / `unknown-answer` | Contextual Precision | 0.00 | The score is 0.00 because both nodes are irrelevant and ranked first and second, with neither addressing shipping to Mars despite the input specifically asking about it. Since all retrieved nodes fail to provide relevant information and appear at the top ranks, the precision is at its lowest possible value. |
+| rag / `unknown-answer` | Contextual Recall | 0.00 | The score is 0.00 because the sentence 'The assistant says it doesn't know, because the policies don't cover it.' cannot be attributed to any nodes in the retrieval context. The 1st node discusses shipping durations and methods, and the 2nd node mentions express shipping costs—neither references policy coverage or the assistant's lack of knowledge. |
+| rag / `unknown-answer` | Contextual Relevancy | 0.00 | The score is 0.00 because the retrieval context only discusses shipping times and costs on Earth, with no mention of Mars or interplanetary delivery, and there are no relevant statements addressing the possibility of shipping to Mars. |
 
 </details>
 
-[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/48061599144)
+[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/48318118583)

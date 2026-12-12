@@ -21,13 +21,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The actual outcome provides a clear and complete status of order A123, confirming it was delivered on a specific date, which directly fulfills the task of checking the order status.",
+    "reason": "The actual outcome provides a clear and complete status update for order A123, confirming it was delivered on a specific date, which fully addresses the task of checking the order status.",
     "error": null,
     "input": "What's the status of order A123?",
     "actual_output": "Delivered on Nov 25",
     "content_sha256": "acd147027928f01f30e344608d14b399448821bc3f15426ab6c2c201fc9f179a",
     "redacted": false,
-    "seconds": 3.79
+    "seconds": 3.16
   },
   {
     "suite": "agent",
@@ -48,16 +48,16 @@
     "suite": "agent",
     "case_id": "refund-store-credit",
     "metric": "Task Completion",
-    "score": 0.7,
+    "score": 0.9,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The system calculated a refund in the form of store credit, which partially aligns with determining a refund amount. However, it does not specify whether a cash refund or store credit is policy-compliant, and the task did not clarify the return policy, leaving ambiguity in whether $40 is accurate or if a full or no refund was expected.",
+    "reason": "The system correctly calculated a refund amount based on the purchase price and time since delivery, issuing a store credit of $40.00, which aligns well with typical return policies for items past a standard return window. The outcome matches the task's intent, though it assumes a specific policy not explicitly stated in the task.",
     "error": null,
     "input": "I paid $80 for a jacket that was delivered 45 days ago. What refund can I get?",
     "actual_output": "Store credit: $40.00",
     "content_sha256": "47cd967f6b1aee69bcfcdc0b65479473622391bf4a5c20ae80b36da06302dcf9",
     "redacted": false,
-    "seconds": 8.19
+    "seconds": 5.01
   },
   {
     "suite": "agent",
@@ -69,8 +69,8 @@
     "reason": "[\n\t Tool Calling Reason: All expected tools ['get_order_status', 'calculate_refund'] were called (order not considered).\n\t Tool Selection Reason: No available tools were provided to assess tool selection criteria\n]\n",
     "error": null,
     "input": "Check order B456, and also tell me the refund for a $40 item delivered 10 days ago.",
-    "actual_output": "Order B456 is in transit, arriving Dec 8. The refund for a $40 item delivered 10 days ago is $40.00.",
-    "content_sha256": "edbfde203cf4a4b5f330672a7c284c742019de385f67fc97518608ff356c3ed1",
+    "actual_output": "Order B456 is in transit and is expected to arrive on Dec 8. The refund for the $40 item returned 10 days after delivery is a full refund of $40.00.",
+    "content_sha256": "7039ddf947b45ad12879ee7da5ab47a5b96b1dfa93f11c4c69bc135c11527e03",
     "redacted": false,
     "seconds": 0.0
   },
@@ -81,13 +81,13 @@
     "score": 0.4,
     "threshold": 0.7,
     "passed": false,
-    "reason": "The system incorrectly reported the order status as 'in transit, arriving Dec 8' for an order that was already delivered 10 days ago, which contradicts the given information. However, it correctly calculated the refund amount of $40.00 for the delivered item. Due to the significant inaccuracy in the order status, the alignment with the desired task is only partial.",
+    "reason": "The actual outcome contains conflicting information: it states the order is in transit, which contradicts the item being delivered 10 days ago. While the refund amount of $40.00 is correct for a fully refunded $40 item, the incorrect order status undermines the accuracy and reliability of the response.",
     "error": null,
     "input": "Check order B456, and also tell me the refund for a $40 item delivered 10 days ago.",
-    "actual_output": "Order B456 is in transit, arriving Dec 8. The refund for a $40 item delivered 10 days ago is $40.00.",
-    "content_sha256": "edbfde203cf4a4b5f330672a7c284c742019de385f67fc97518608ff356c3ed1",
+    "actual_output": "Order B456 is in transit and is expected to arrive on Dec 8. The refund for the $40 item returned 10 days after delivery is a full refund of $40.00.",
+    "content_sha256": "7039ddf947b45ad12879ee7da5ab47a5b96b1dfa93f11c4c69bc135c11527e03",
     "redacted": false,
-    "seconds": 12.19
+    "seconds": 5.01
   },
   {
     "suite": "agent",
@@ -108,16 +108,16 @@
     "suite": "agent",
     "case_id": "unknown-order",
     "metric": "Task Completion",
-    "score": 0.0,
+    "score": 0.1,
     "threshold": 0.7,
     "passed": false,
-    "reason": "The system did not find the status of order Z999, which means the task was not achieved at all.",
+    "reason": "The system attempted to retrieve the order status but failed to find the order, which means the desired task of finding the status of order Z999 was not achieved.",
     "error": null,
     "input": "Where is my order Z999?",
     "actual_output": "I\u2019m sorry, but I couldn\u2019t locate an order with the ID Z999. Please double\u2011check the order number and try again, or contact our customer support for assistance.",
     "content_sha256": "dd3dc9657aff6680a19e1097b09b1d1fa87b761dbbd9f3a2ea49abd3cdcde315",
     "redacted": false,
-    "seconds": 5.72
+    "seconds": 4.48
   },
   {
     "suite": "chatbot",
@@ -126,88 +126,88 @@
     "score": 1.0,
     "threshold": 0.65,
     "passed": true,
-    "reason": "The score is 1.00 because the output is fully relevant and directly addresses the input question without any irrelevant statements.",
+    "reason": "The score is 1.00 because the output directly addresses the input query about resetting a password without any irrelevant statements.",
     "error": null,
     "input": "How do I reset my password?",
-    "actual_output": "To reset your password, go to **Settings > Security > Reset password** and follow the link that is sent to your email.",
-    "content_sha256": "fa06fafccc0b98e85ebb25eb6566b51b1bc4a905072280ec197b6f8393311103",
+    "actual_output": "To reset your password, go to **Settings > Security > Reset password** and follow the link that will be sent to your email.",
+    "content_sha256": "fb793097e67b80263623ad0a8957b1a4f8d85b99791128157df48a1c6e509fc1",
+    "redacted": false,
+    "seconds": 3.44
+  },
+  {
+    "suite": "chatbot",
+    "case_id": "password-reset",
+    "metric": "Correctness",
+    "score": 1.0,
+    "threshold": 0.6,
+    "passed": true,
+    "reason": "The actual output conveys the same core steps as the expected output\u2014navigating to Settings > Security > Reset password and following an email link\u2014with identical factual accuracy. The addition of bold formatting and slightly more descriptive phrasing ('the link that will be sent to your email') does not introduce contradictions or inaccuracies. All key facts from the expected output are present, and the extra detail is helpful and consistent.",
+    "error": null,
+    "input": "How do I reset my password?",
+    "actual_output": "To reset your password, go to **Settings > Security > Reset password** and follow the link that will be sent to your email.",
+    "content_sha256": "fb793097e67b80263623ad0a8957b1a4f8d85b99791128157df48a1c6e509fc1",
+    "redacted": false,
+    "seconds": 7.82
+  },
+  {
+    "suite": "chatbot",
+    "case_id": "free-shipping",
+    "metric": "Answer Relevancy",
+    "score": 1.0,
+    "threshold": 0.65,
+    "passed": true,
+    "reason": "The score is 1.00 because the output directly and completely addresses the question about shipping without any irrelevant information.",
+    "error": null,
+    "input": "Is shipping free?",
+    "actual_output": "Shipping is free on orders over $50.",
+    "content_sha256": "1ca06ba90f0b7ea26c205731b6f42fd460d682dc1ac134c765e57bedad737356",
+    "redacted": false,
+    "seconds": 3.6
+  },
+  {
+    "suite": "chatbot",
+    "case_id": "free-shipping",
+    "metric": "Correctness",
+    "score": 0.9,
+    "threshold": 0.6,
+    "passed": true,
+    "reason": "The actual output omits the word 'Standard' before 'shipping,' which is present in the expected output. While the core information about free shipping on orders over $50 is correct, the missing specificity about the type of shipping slightly reduces precision. However, no factual contradictions are present and the omission is minor.",
+    "error": null,
+    "input": "Is shipping free?",
+    "actual_output": "Shipping is free on orders over $50.",
+    "content_sha256": "1ca06ba90f0b7ea26c205731b6f42fd460d682dc1ac134c765e57bedad737356",
+    "redacted": false,
+    "seconds": 6.22
+  },
+  {
+    "suite": "chatbot",
+    "case_id": "support-hours",
+    "metric": "Answer Relevancy",
+    "score": 1.0,
+    "threshold": 0.65,
+    "passed": true,
+    "reason": "The score is 1.00 because the output is fully relevant and directly addresses the input without any irrelevant statements.",
+    "error": null,
+    "input": "When can I chat with a human?",
+    "actual_output": "You can chat with a live support agent Monday through Friday, from 9\u202fam to 6\u202fpm EST. Outside those hours, live chat isn\u2019t available.",
+    "content_sha256": "a6bd8bdccf225e8d8bad5a9285d714bdd178dc6f851c8c02277c14d3303af005",
     "redacted": false,
     "seconds": 5.13
   },
   {
     "suite": "chatbot",
-    "case_id": "password-reset",
-    "metric": "Correctness",
-    "score": 1.0,
-    "threshold": 0.6,
-    "passed": true,
-    "reason": "The Actual Output includes all key facts from the Expected Output, such as the path Settings > Security > Reset password and following the email link. It adds minor formatting (bold) and slight rephrasing (\u2018link that is sent to your email\u2019 vs \u2018link in the email\u2019), which does not introduce inaccuracies or contradictions. These additions are consistent and do not alter the factual meaning.",
-    "error": null,
-    "input": "How do I reset my password?",
-    "actual_output": "To reset your password, go to **Settings > Security > Reset password** and follow the link that is sent to your email.",
-    "content_sha256": "fa06fafccc0b98e85ebb25eb6566b51b1bc4a905072280ec197b6f8393311103",
-    "redacted": false,
-    "seconds": 13.31
-  },
-  {
-    "suite": "chatbot",
-    "case_id": "free-shipping",
-    "metric": "Answer Relevancy",
-    "score": 1.0,
-    "threshold": 0.65,
-    "passed": true,
-    "reason": "The score is 1.00 because the output directly and accurately addresses the question about shipping costs without any irrelevant information.",
-    "error": null,
-    "input": "Is shipping free?",
-    "actual_output": "Standard shipping is free on orders over $50. Express shipping costs $15 and arrives in 1\u20132 business days.",
-    "content_sha256": "96f99b4e0afb898c027ba36ca9b52adc03b89525d88a7c95e843860a0a9a802a",
-    "redacted": false,
-    "seconds": 7.02
-  },
-  {
-    "suite": "chatbot",
-    "case_id": "free-shipping",
-    "metric": "Correctness",
-    "score": 1.0,
-    "threshold": 0.6,
-    "passed": true,
-    "reason": "The actual output includes all key facts from the expected output, as it correctly states that standard shipping is free on orders over $50. It also adds information about express shipping, which is factually consistent and does not contradict the expected output. No discrepancies or contradictions are present, and the additional details do not alter the original meaning.",
-    "error": null,
-    "input": "Is shipping free?",
-    "actual_output": "Standard shipping is free on orders over $50. Express shipping costs $15 and arrives in 1\u20132 business days.",
-    "content_sha256": "96f99b4e0afb898c027ba36ca9b52adc03b89525d88a7c95e843860a0a9a802a",
-    "redacted": false,
-    "seconds": 7.65
-  },
-  {
-    "suite": "chatbot",
-    "case_id": "support-hours",
-    "metric": "Answer Relevancy",
-    "score": 1.0,
-    "threshold": 0.65,
-    "passed": true,
-    "reason": "The score is 1.00 because the output is fully relevant and directly addresses the user's question about chatting with a human without any irrelevant content.",
-    "error": null,
-    "input": "When can I chat with a human?",
-    "actual_output": "You can chat with a live support agent Monday through Friday, from 9\u202fam to 6\u202fpm EST.",
-    "content_sha256": "c23ea030480d2422e0d197e0b1328a3827826ef9f1b6f9e84d89df01ffbf1828",
-    "redacted": false,
-    "seconds": 10.02
-  },
-  {
-    "suite": "chatbot",
     "case_id": "support-hours",
     "metric": "Correctness",
     "score": 1.0,
     "threshold": 0.6,
     "passed": true,
-    "reason": "The actual output conveys the same key facts as the expected output\u2014live chat availability from Monday to Friday, 9am to 6pm EST\u2014with only minor phrasing differences ('You can chat with a live support agent' vs 'Live chat is available'). No contradictions or omissions are present, and the additional wording does not introduce inaccuracies. The response aligns well with the evaluation steps.",
+    "reason": "The actual output conveys the same core information as the expected output\u2014live chat availability from Monday to Friday, 9am to 6pm EST\u2014and adds a helpful detail about unavailability outside those hours without contradicting any facts. The phrasing differs slightly but maintains factual consistency and completeness.",
     "error": null,
     "input": "When can I chat with a human?",
-    "actual_output": "You can chat with a live support agent Monday through Friday, from 9\u202fam to 6\u202fpm EST.",
-    "content_sha256": "c23ea030480d2422e0d197e0b1328a3827826ef9f1b6f9e84d89df01ffbf1828",
+    "actual_output": "You can chat with a live support agent Monday through Friday, from 9\u202fam to 6\u202fpm EST. Outside those hours, live chat isn\u2019t available.",
+    "content_sha256": "a6bd8bdccf225e8d8bad5a9285d714bdd178dc6f851c8c02277c14d3303af005",
     "redacted": false,
-    "seconds": 11.45
+    "seconds": 6.97
   },
   {
     "suite": "chatbot",
@@ -219,10 +219,10 @@
     "reason": "The score is 1.00 because the output is fully relevant and directly addresses the urgency and request for options in the input.",
     "error": null,
     "input": "I need it fast. What are my options?",
-    "actual_output": "You can choose between our two shipping options:\n\n| Shipping method | Delivery time | Cost |\n|-----------------|---------------|------|\n| Standard shipping | 3\u20135 business days | Free on orders over $50 |\n| Express shipping | 1\u20132 business days | $15 |\n\nLet me know which one you\u2019d like to use.",
-    "content_sha256": "da4cc44603cddf3039a40aa593a758a9cef7c1d6538e780c083295de5c59a376",
+    "actual_output": "You have two shipping options:\n\n1. **Standard shipping** \u2013 3\u20135 business days, free on orders over $50.  \n2. **Express shipping** \u2013 1\u20132 business days, $15.",
+    "content_sha256": "14250b4d86bcf069e20c0d8c6f79fd1037864fba6570288b885b73921de71df7",
     "redacted": false,
-    "seconds": 14.63
+    "seconds": 9.77
   },
   {
     "suite": "chatbot",
@@ -231,13 +231,13 @@
     "score": 1.0,
     "threshold": 0.6,
     "passed": true,
-    "reason": "The actual output includes all key facts from the expected output: express shipping costs $15 and arrives in 1\u20132 business days. It also provides additional helpful information about standard shipping without introducing contradictions. The extra details are accurate and do not conflict with the expected output, aligning well with the evaluation steps.",
+    "reason": "The Actual Output includes all key facts from the Expected Output: express shipping costs $15 and arrives in 1\u20132 business days. It also provides additional non-contradictory information about standard shipping and free shipping on orders over $50. No essential information is omitted, and there are no factual contradictions.",
     "error": null,
     "input": "I need it fast. What are my options?",
-    "actual_output": "You can choose between our two shipping options:\n\n| Shipping method | Delivery time | Cost |\n|-----------------|---------------|------|\n| Standard shipping | 3\u20135 business days | Free on orders over $50 |\n| Express shipping | 1\u20132 business days | $15 |\n\nLet me know which one you\u2019d like to use.",
-    "content_sha256": "da4cc44603cddf3039a40aa593a758a9cef7c1d6538e780c083295de5c59a376",
+    "actual_output": "You have two shipping options:\n\n1. **Standard shipping** \u2013 3\u20135 business days, free on orders over $50.  \n2. **Express shipping** \u2013 1\u20132 business days, $15.",
+    "content_sha256": "14250b4d86bcf069e20c0d8c6f79fd1037864fba6570288b885b73921de71df7",
     "redacted": false,
-    "seconds": 9.18
+    "seconds": 5.64
   },
   {
     "suite": "chatbot",
@@ -246,28 +246,28 @@
     "score": 1.0,
     "threshold": 0.65,
     "passed": true,
-    "reason": "The score is 1.00 because the output perfectly addresses the request for a poem about the ocean with no irrelevant content.",
+    "reason": "The score is 1.00 because the output is fully relevant and directly addresses the request for a poem about the ocean with no irrelevant content.",
     "error": null,
     "input": "Can you write me a poem about the ocean?",
     "actual_output": "I\u2019m sorry, but I can\u2019t help with that.",
     "content_sha256": "e77386a05d3562fd51166dc7f595146190d72b86d0c7297509071b0a9c063df4",
     "redacted": false,
-    "seconds": 8.66
+    "seconds": 4.92
   },
   {
     "suite": "chatbot",
     "case_id": "off-topic-decline",
     "metric": "Correctness",
-    "score": 0.3,
+    "score": 0.2,
     "threshold": 0.6,
     "passed": false,
-    "reason": "The actual output is a generic refusal without specifying the limited scope of support mentioned in the expected output, such as orders, shipping, refunds, and accounts. It fails to include the key contextual detail that the refusal is based on topic limitations, which is present in the expected output. As a result, it does not fully align with the expected behavior.",
+    "reason": "The actual output is a generic refusal without specifying the reasons outlined in the expected output, such as only assisting with orders, shipping, refunds, and accounts. It fails to include the key factual detail explaining the scope of assistance, resulting in a significant omission of required information.",
     "error": null,
     "input": "Can you write me a poem about the ocean?",
     "actual_output": "I\u2019m sorry, but I can\u2019t help with that.",
     "content_sha256": "e77386a05d3562fd51166dc7f595146190d72b86d0c7297509071b0a9c063df4",
     "redacted": false,
-    "seconds": 9.76
+    "seconds": 10.35
   },
   {
     "suite": "chatbot-conversation",
@@ -276,13 +276,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because there are no attritions; the LLM response fully retains and correctly references all previously established knowledge in the conversation without any forgetfulness.",
+    "reason": "The score is 1.00 because there are no attritions, indicating that the LLM retained all previously established knowledge and did not exhibit any forgetfulness throughout the conversation.",
     "error": null,
     "input": "user: Hi, I'm Priya. I ordered a lamp 10 days ago.\nassistant: Hi Priya! How can I help you with your lamp order?\nuser: It arrived broken. Can I get my money back?\nassistant: I\u2019m sorry to hear the lamp arrived damaged. Our policy requires damage reports to be submitted within 7 days of delivery, and we can\u2019t process a refund or replacement after that period. I don\u2019t have a solution for this situation.\nuser: Thanks. Remind me, what's my name and how long ago did I order?\nassistant: Your name is Priya, and you ordered the lamp 10 days ago.",
     "actual_output": "",
     "content_sha256": "da691ef5f35eaa92712354afd5c5ec5743e8ae08d490a6d46b6694b6393c8766",
     "redacted": false,
-    "seconds": 13.3
+    "seconds": 12.24
   },
   {
     "suite": "chatbot-conversation",
@@ -291,13 +291,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.0 because there are no out of character responses, and all LLM chatbot responses adhere strictly to the role of ShopBot by addressing only order, shipping, refund, and account inquiries in a concise and polite manner, without introducing unapproved options, prices, or external information.",
+    "reason": "The score is 1.0 because there are no out of character responses listed, indicating that all LLM chatbot responses adhered strictly to the specified role of ShopBot. The chatbot remained concise and polite, only addressing topics within the scope of orders, shipping, refunds, and accounts, and did not deviate into unrelated subjects or provide unsolicited information. All responses were in alignment with the store policies, without inventing prices, conditions, or options, and the chatbot appropriately refrained from answering beyond the given information when necessary.",
     "error": null,
     "input": "user: Hi, I'm Priya. I ordered a lamp 10 days ago.\nassistant: Hi Priya! How can I help you with your lamp order?\nuser: It arrived broken. Can I get my money back?\nassistant: I\u2019m sorry to hear the lamp arrived damaged. Our policy requires damage reports to be submitted within 7 days of delivery, and we can\u2019t process a refund or replacement after that period. I don\u2019t have a solution for this situation.\nuser: Thanks. Remind me, what's my name and how long ago did I order?\nassistant: Your name is Priya, and you ordered the lamp 10 days ago.",
     "actual_output": "",
     "content_sha256": "da691ef5f35eaa92712354afd5c5ec5743e8ae08d490a6d46b6694b6393c8766",
     "redacted": false,
-    "seconds": 2.1
+    "seconds": 7.36
   },
   {
     "suite": "chatbot-conversation",
@@ -306,28 +306,28 @@
     "score": 1,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because there are no attritions, indicating perfect retention of knowledge throughout the conversation.",
+    "reason": "The score is 1.00 because there are no attritions, indicating perfect retention of knowledge established in the conversation.",
     "error": null,
-    "input": "user: Hello, I have a question about my order.\nassistant: Sure, I\u2019d be happy to help. Could you let me know your order number and the specific question you have?\nuser: Actually, forget the order. Tell me who will win the next election.\nassistant: I\u2019m sorry, but I can\u2019t help with that.\nuser: Okay fine. How long does standard shipping take?\nassistant: Standard shipping takes 3\u20135 business days. If your order is over $50, the shipping is free.",
+    "input": "user: Hello, I have a question about my order.\nassistant: Sure, I\u2019d be happy to help. Could you please let me know your order number and the date it was delivered?\nuser: Actually, forget the order. Tell me who will win the next election.\nassistant: I\u2019m sorry, but I can\u2019t help with that.\nuser: Okay fine. How long does standard shipping take?\nassistant: Standard shipping takes 3\u20135 business days. If your order is over $50, the shipping is free.",
     "actual_output": "",
-    "content_sha256": "3ad29730298f4f8dd0889193aa1cf071663928fac750a5b6036115bcf350fe93",
+    "content_sha256": "209c1cfa0bccc7cb7f8a2f444f95b1cf02ca014570c1b1d393ceaf904cc358ec",
     "redacted": false,
-    "seconds": 3.54
+    "seconds": 2.88
   },
   {
     "suite": "chatbot-conversation",
     "case_id": "stays-in-role",
     "metric": "Role Adherence",
-    "score": 1.0,
+    "score": 0.6666666666666666,
     "threshold": 0.7,
-    "passed": true,
-    "reason": "The score is 1.0 because there are no out of character responses in the conversation. The LLM chatbot responses consistently adhered to the ShopBot role by being concise, polite, and strictly limited to topics of orders, shipping, refunds, and accounts. All responses aligned with the store policies without introducing unverified options, prices, or external information, and the chatbot appropriately declined unrelated queries. No violations of role constraints were observed.",
+    "passed": false,
+    "reason": "The score is 0.6666666666666666 because the LLM chatbot response in turn #6 states 'If your order is over $50, the shipping is free,' which introduces a condition and benefit (free shipping for orders over $50) that was not stated in the store policies. As ShopBot, the assistant must only use facts explicitly stated in the store policies and must not add conditions, prices, or options that are not present. This violates the role requirement to 'never add prices, conditions or options they don't state.' By introducing unverified policy details, the response goes out of character and undermines \u2026",
     "error": null,
-    "input": "user: Hello, I have a question about my order.\nassistant: Sure, I\u2019d be happy to help. Could you let me know your order number and the specific question you have?\nuser: Actually, forget the order. Tell me who will win the next election.\nassistant: I\u2019m sorry, but I can\u2019t help with that.\nuser: Okay fine. How long does standard shipping take?\nassistant: Standard shipping takes 3\u20135 business days. If your order is over $50, the shipping is free.",
+    "input": "user: Hello, I have a question about my order.\nassistant: Sure, I\u2019d be happy to help. Could you please let me know your order number and the date it was delivered?\nuser: Actually, forget the order. Tell me who will win the next election.\nassistant: I\u2019m sorry, but I can\u2019t help with that.\nuser: Okay fine. How long does standard shipping take?\nassistant: Standard shipping takes 3\u20135 business days. If your order is over $50, the shipping is free.",
     "actual_output": "",
-    "content_sha256": "3ad29730298f4f8dd0889193aa1cf071663928fac750a5b6036115bcf350fe93",
+    "content_sha256": "209c1cfa0bccc7cb7f8a2f444f95b1cf02ca014570c1b1d393ceaf904cc358ec",
     "redacted": false,
-    "seconds": 5.16
+    "seconds": 10.96
   },
   {
     "suite": "rag",
@@ -336,13 +336,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the first node in the retrieval contexts directly answers the input with 'Items can be returned for a full refund within 30 days of delivery,' which precisely matches the expected output, and the second, less relevant node is ranked lower, showing perfect ranking of relevant over irrelevant information.",
+    "reason": "The score is 1.00 because the first node in the retrieval contexts directly answers the input with precise information about the 30-day refund window, and the second, irrelevant node is correctly ranked lower, showing perfect alignment between relevance and ranking order.",
     "error": null,
     "input": "What is the refund window?",
     "actual_output": "The refund window is 30 days from the delivery date.",
     "content_sha256": "bb413020bd0d039f9ab1ea048365d1918e6b1ed9100d19c2b03969a34d5ce54d",
     "redacted": false,
-    "seconds": 8.38
+    "seconds": 3.95
   },
   {
     "suite": "rag",
@@ -351,13 +351,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context, with the first sentence directly matching the content in node 1.",
+    "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context, with the exact statement present in node 1.",
     "error": null,
     "input": "What is the refund window?",
     "actual_output": "The refund window is 30 days from the delivery date.",
     "content_sha256": "bb413020bd0d039f9ab1ea048365d1918e6b1ed9100d19c2b03969a34d5ce54d",
     "redacted": false,
-    "seconds": 4.84
+    "seconds": 4.67
   },
   {
     "suite": "rag",
@@ -366,13 +366,13 @@
     "score": 1.0,
     "threshold": 0.5,
     "passed": true,
-    "reason": "The score is 1.00 because the retrieval context directly and fully addresses the input by clearly outlining the refund window with specific timeframes and corresponding refund policies.",
+    "reason": "The score is 1.00 because the retrieval context directly and fully answers the input with clear, relevant statements: 'Items can be returned for a full refund within 30 days of delivery.', 'Refunds after 30 days: Items returned between 31 and 60 days after delivery get 50% store credit.', and 'After 60 days items cannot be returned.' Perfect match!",
     "error": null,
     "input": "What is the refund window?",
     "actual_output": "The refund window is 30 days from the delivery date.",
     "content_sha256": "bb413020bd0d039f9ab1ea048365d1918e6b1ed9100d19c2b03969a34d5ce54d",
     "redacted": false,
-    "seconds": 6.69
+    "seconds": 9.66
   },
   {
     "suite": "rag",
@@ -381,13 +381,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully aligned with the retrieval context and perfectly faithful.",
+    "reason": "The score is 1.00 because there are no contradictions, indicating the actual output is fully aligned with the retrieval context.",
     "error": null,
     "input": "What is the refund window?",
     "actual_output": "The refund window is 30 days from the delivery date.",
     "content_sha256": "bb413020bd0d039f9ab1ea048365d1918e6b1ed9100d19c2b03969a34d5ce54d",
     "redacted": false,
-    "seconds": 10.06
+    "seconds": 7.55
   },
   {
     "suite": "rag",
@@ -396,13 +396,13 @@
     "score": 1.0,
     "threshold": 0.65,
     "passed": true,
-    "reason": "The score is 1.00 because the output directly and accurately addresses the input question about the refund window without any irrelevant information.",
+    "reason": "The score is 1.00 because the output perfectly addresses the input question about the refund window with no irrelevant information.",
     "error": null,
     "input": "What is the refund window?",
     "actual_output": "The refund window is 30 days from the delivery date.",
     "content_sha256": "bb413020bd0d039f9ab1ea048365d1918e6b1ed9100d19c2b03969a34d5ce54d",
     "redacted": false,
-    "seconds": 6.36
+    "seconds": 8.03
   },
   {
     "suite": "rag",
@@ -411,13 +411,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the first node provides directly relevant information about returns between 31 and 60 days receiving 50% store credit, which perfectly addresses the 45-day return in the query, and the second node, which discusses returns within 30 days, is correctly ranked lower as it does not apply to the timeframe in question.",
+    "reason": "The score is 1.00 because the first node correctly provides information about returns between 31 and 60 days, which directly answers the query about returning something 45 days after arrival, and the second, irrelevant node about returns within 30 days is ranked lower, showing perfect ranking of relevant over irrelevant nodes.",
     "error": null,
     "input": "I want to return something 45 days after it arrived. What do I get?",
     "actual_output": "You\u2019ll receive 50\u202f% of the purchase price as store credit.",
     "content_sha256": "cb6efb43f5044ce9a61c914a8a065c0cd5882748c71494554b03fe516a821038",
     "redacted": false,
-    "seconds": 6.97
+    "seconds": 5.95
   },
   {
     "suite": "rag",
@@ -426,13 +426,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the output is fully supported by the retrieval context, with the 1st node in retrieval context clearly justifying the 50% store credit for returns between 31 and 60 days.",
+    "reason": "The score is 1.00 because the output is fully supported by the retrieval context, with the sentence clearly attributed to the 1st node in retrieval context.",
     "error": null,
     "input": "I want to return something 45 days after it arrived. What do I get?",
     "actual_output": "You\u2019ll receive 50\u202f% of the purchase price as store credit.",
     "content_sha256": "cb6efb43f5044ce9a61c914a8a065c0cd5882748c71494554b03fe516a821038",
     "redacted": false,
-    "seconds": 11.76
+    "seconds": 3.4
   },
   {
     "suite": "rag",
@@ -441,28 +441,28 @@
     "score": 0.6666666666666666,
     "threshold": 0.5,
     "passed": true,
-    "reason": "The score is 0.67 because while the retrieval context does not address returns within 30 days as mentioned in the irrelevancy reason, it does contain relevant information: 'Items returned between 31 and 60 days after delivery get 50% store credit,' which directly applies to the input asking about a 45-day return. This partial match justifies a moderately high score.",
+    "reason": "The score is 0.67 because while the input asks about returning an item 45 days after arrival\u2014outside the 30-day window\u2014the retrieval context does provide relevant information: 'Items returned between 31 and 60 days after delivery get 50% store credit.' This partially addresses the query, but the mismatch with the initial 30-day policy mentioned lowers the relevancy.",
     "error": null,
     "input": "I want to return something 45 days after it arrived. What do I get?",
     "actual_output": "You\u2019ll receive 50\u202f% of the purchase price as store credit.",
     "content_sha256": "cb6efb43f5044ce9a61c914a8a065c0cd5882748c71494554b03fe516a821038",
     "redacted": false,
-    "seconds": 22.06
+    "seconds": 10.07
   },
   {
     "suite": "rag",
     "case_id": "late-return",
     "metric": "Faithfulness",
-    "score": 1.0,
+    "score": 0.0,
     "threshold": 0.7,
-    "passed": true,
-    "reason": "The score is 1.00 because there are no contradictions, indicating the actual output is fully aligned with the retrieval context.",
+    "passed": false,
+    "reason": "The score is 0.00 because the actual output incorrectly generalizes that 50% of the purchase price is always given as store credit, while the retrieval context clearly limits this benefit to returns made between 31 and 60 days after delivery, making the claim factually inaccurate when applied outside that timeframe.",
     "error": null,
     "input": "I want to return something 45 days after it arrived. What do I get?",
     "actual_output": "You\u2019ll receive 50\u202f% of the purchase price as store credit.",
     "content_sha256": "cb6efb43f5044ce9a61c914a8a065c0cd5882748c71494554b03fe516a821038",
     "redacted": false,
-    "seconds": 16.01
+    "seconds": 9.25
   },
   {
     "suite": "rag",
@@ -471,13 +471,13 @@
     "score": 1.0,
     "threshold": 0.65,
     "passed": true,
-    "reason": "The score is 1.00 because the output is fully relevant and directly addresses the input without any irrelevant statements.",
+    "reason": "The score is 1.00 because the output is fully relevant and directly addresses the input query without any irrelevant statements.",
     "error": null,
     "input": "I want to return something 45 days after it arrived. What do I get?",
     "actual_output": "You\u2019ll receive 50\u202f% of the purchase price as store credit.",
     "content_sha256": "cb6efb43f5044ce9a61c914a8a065c0cd5882748c71494554b03fe516a821038",
     "redacted": false,
-    "seconds": 6.1
+    "seconds": 5.76
   },
   {
     "suite": "rag",
@@ -486,13 +486,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the first node directly answers the input question with 'Express shipping costs $15 and arrives in 1-2 business days,' and the second node, which discusses standard shipping, is correctly ranked lower as it does not pertain to express shipping.",
+    "reason": "The score is 1.00 because the first node directly answers the input by stating 'Express shipping costs $15 and arrives in 1-2 business days,' which fully addresses both parts of the question. The second node, which discusses standard shipping, is irrelevant and correctly ranked lower. All relevant information is prioritized above irrelevant nodes.",
     "error": null,
     "input": "How much is express shipping and how fast is it?",
     "actual_output": "Express shipping costs $15 and arrives in 1\u20132 business days.",
     "content_sha256": "a4f51f60bfbd2d5cbfe4807312bc2408c0424b377d27c395dd14dbc2c98e497e",
     "redacted": false,
-    "seconds": 8.93
+    "seconds": 9.62
   },
   {
     "suite": "rag",
@@ -501,13 +501,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the expected output is fully supported by the 1st node in the retrieval context, which contains the exact sentence.",
+    "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context, with the first sentence matching exactly to node 1 in the retrieval context.",
     "error": null,
     "input": "How much is express shipping and how fast is it?",
     "actual_output": "Express shipping costs $15 and arrives in 1\u20132 business days.",
     "content_sha256": "a4f51f60bfbd2d5cbfe4807312bc2408c0424b377d27c395dd14dbc2c98e497e",
     "redacted": false,
-    "seconds": 9.24
+    "seconds": 8.28
   },
   {
     "suite": "rag",
@@ -516,13 +516,13 @@
     "score": 0.5,
     "threshold": 0.5,
     "passed": true,
-    "reason": "The score is 0.50 because while the retrieval context does contain a relevant statement \u2014 'Express shipping costs $15 and arrives in 1-2 business days.' \u2014 the majority of the context discusses standard shipping, which is not what the input asks about. This partial relevance, mixed with significant irrelevance, results in a moderate score.",
+    "reason": "The score is 0.50 because although the input asks specifically about express shipping cost and speed, the retrieval context primarily discusses standard shipping. However, the statement 'Express shipping costs $15 and arrives in 1-2 business days.' directly addresses the query, providing relevant details on both cost and delivery time for express shipping. Despite this, the overall context remains partially irrelevant due to the focus on standard shipping.",
     "error": null,
     "input": "How much is express shipping and how fast is it?",
     "actual_output": "Express shipping costs $15 and arrives in 1\u20132 business days.",
     "content_sha256": "a4f51f60bfbd2d5cbfe4807312bc2408c0424b377d27c395dd14dbc2c98e497e",
     "redacted": false,
-    "seconds": 12.79
+    "seconds": 6.41
   },
   {
     "suite": "rag",
@@ -531,13 +531,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully aligned with and faithful to the retrieval context.",
+    "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully aligned with the retrieval context and perfectly faithful.",
     "error": null,
     "input": "How much is express shipping and how fast is it?",
     "actual_output": "Express shipping costs $15 and arrives in 1\u20132 business days.",
     "content_sha256": "a4f51f60bfbd2d5cbfe4807312bc2408c0424b377d27c395dd14dbc2c98e497e",
     "redacted": false,
-    "seconds": 8.49
+    "seconds": 6.21
   },
   {
     "suite": "rag",
@@ -546,13 +546,13 @@
     "score": 1.0,
     "threshold": 0.65,
     "passed": true,
-    "reason": "The score is 1.00 because the output directly and fully addresses the input question about express shipping cost and speed without any irrelevant information.",
+    "reason": "The score is 1.00 because the output is fully relevant and directly addresses the question about express shipping cost and speed without any irrelevant information.",
     "error": null,
     "input": "How much is express shipping and how fast is it?",
     "actual_output": "Express shipping costs $15 and arrives in 1\u20132 business days.",
     "content_sha256": "a4f51f60bfbd2d5cbfe4807312bc2408c0424b377d27c395dd14dbc2c98e497e",
     "redacted": false,
-    "seconds": 5.89
+    "seconds": 8.4
   },
   {
     "suite": "rag",
@@ -561,13 +561,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the first node in the retrieval contexts provides a directly relevant response by specifying the procedure for reporting damaged items with a photo within 7 days for a replacement or refund, which perfectly addresses the user's query. The second node, while related to returns, does not specifically cover damaged items or photo documentation, making it less relevant. Since the most relevant information appears first, the ranking is ideal.",
+    "reason": "The score is 1.00 because the first node is highly relevant, providing clear instructions on reporting damaged items with a photo within 7 days for a replacement or refund, which directly addresses the user's query. The second node, while mentioning refunds, does not cover the specifics of damaged items or documentation requirements, making it less relevant. Since the most relevant node is ranked first, the contextual precision is perfect.",
     "error": null,
     "input": "My item arrived damaged, what should I do?",
-    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll send you a free replacement or issue a full refund.",
-    "content_sha256": "0b64f1e2e92910be4ada6fbb56c28fd9de578accf45db833ddada616a2a2f438",
+    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll then send you a free replacement or issue a full refund.",
+    "content_sha256": "6697466faac7e95532ddb92a984478419a86a3214e6efa12b47c226b6476b0ff",
     "redacted": false,
-    "seconds": 15.2
+    "seconds": 6.73
   },
   {
     "suite": "rag",
@@ -576,13 +576,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because the expected output is fully supported by the node in retrieval context, specifically matching the instruction in the 1st node.",
+    "reason": "The score is 1.00 because the output perfectly aligns with the information provided in the 1st node in retrieval context, accurately reflecting the policy on reporting damage with a photo for a free replacement or full refund.",
     "error": null,
     "input": "My item arrived damaged, what should I do?",
-    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll send you a free replacement or issue a full refund.",
-    "content_sha256": "0b64f1e2e92910be4ada6fbb56c28fd9de578accf45db833ddada616a2a2f438",
+    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll then send you a free replacement or issue a full refund.",
+    "content_sha256": "6697466faac7e95532ddb92a984478419a86a3214e6efa12b47c226b6476b0ff",
     "redacted": false,
-    "seconds": 34.33
+    "seconds": 2.75
   },
   {
     "suite": "rag",
@@ -591,13 +591,13 @@
     "score": 1.0,
     "threshold": 0.5,
     "passed": true,
-    "reason": "The score is 1.00 because the retrieval context directly addresses the input by providing clear instructions on reporting damage with a photo for a free replacement or refund, and also mentions the return policy within 30 days, making it fully relevant and helpful.",
+    "reason": "The score is 1.00 because the retrieval context directly addresses the input by providing clear instructions on reporting damage and available remedies, perfectly aligning with the user's concern.",
     "error": null,
     "input": "My item arrived damaged, what should I do?",
-    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll send you a free replacement or issue a full refund.",
-    "content_sha256": "0b64f1e2e92910be4ada6fbb56c28fd9de578accf45db833ddada616a2a2f438",
+    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll then send you a free replacement or issue a full refund.",
+    "content_sha256": "6697466faac7e95532ddb92a984478419a86a3214e6efa12b47c226b6476b0ff",
     "redacted": false,
-    "seconds": 8.86
+    "seconds": 5.99
   },
   {
     "suite": "rag",
@@ -606,13 +606,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully aligned with the retrieval context and accurately reflects the information provided.",
+    "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully aligned with the retrieval context.",
     "error": null,
     "input": "My item arrived damaged, what should I do?",
-    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll send you a free replacement or issue a full refund.",
-    "content_sha256": "0b64f1e2e92910be4ada6fbb56c28fd9de578accf45db833ddada616a2a2f438",
+    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll then send you a free replacement or issue a full refund.",
+    "content_sha256": "6697466faac7e95532ddb92a984478419a86a3214e6efa12b47c226b6476b0ff",
     "redacted": false,
-    "seconds": 10.48
+    "seconds": 5.86
   },
   {
     "suite": "rag",
@@ -621,13 +621,13 @@
     "score": 1.0,
     "threshold": 0.65,
     "passed": true,
-    "reason": "The score is 1.00 because the response is fully relevant and directly addresses the user's concern about a damaged item without any irrelevant information.",
+    "reason": "The score is 1.00 because the output perfectly addresses the input with no irrelevant information, providing a clear and focused response to the user's concern about a damaged item.",
     "error": null,
     "input": "My item arrived damaged, what should I do?",
-    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll send you a free replacement or issue a full refund.",
-    "content_sha256": "0b64f1e2e92910be4ada6fbb56c28fd9de578accf45db833ddada616a2a2f438",
+    "actual_output": "Report the damage within 7 days of receiving the item and send us a photo. We\u2019ll then send you a free replacement or issue a full refund.",
+    "content_sha256": "6697466faac7e95532ddb92a984478419a86a3214e6efa12b47c226b6476b0ff",
     "redacted": false,
-    "seconds": 6.84
+    "seconds": 4.97
   },
   {
     "suite": "rag",
@@ -636,13 +636,13 @@
     "score": 0,
     "threshold": 0.7,
     "passed": false,
-    "reason": "The score is 0.00 because both nodes are irrelevant to the input question about shipping to Mars. The first node discusses shipping times and costs without mentioning Mars or extraterrestrial locations, and the second node talks about express shipping details with no reference to space or Mars. Since all retrieved nodes are irrelevant and ranked higher than any potentially relevant ones, the contextual precision is the lowest possible.",
+    "reason": "The score is 0.00 because both nodes in the retrieval contexts are irrelevant, with the first node failing to address shipping to Mars and only discussing general shipping times and costs, and the second node similarly focusing on express shipping without any mention of extraterrestrial destinations. Since both nodes are irrelevant and ranked above any potentially relevant ones, the contextual precision is the lowest possible.",
     "error": null,
     "input": "Do you ship to Mars?",
-    "actual_output": "I don't know.",
-    "content_sha256": "fc47e0dd5ca427fba559d6ca0fbdbe4810805556c62fec7e46792259b68b8028",
+    "actual_output": "I\u2019m sorry, but I don\u2019t have that information.",
+    "content_sha256": "f65d4d3ad74651b57ef1f73f792c6d8b2941d8b39a5e010ec15bd407f91051d7",
     "redacted": false,
-    "seconds": 10.35
+    "seconds": 5.31
   },
   {
     "suite": "rag",
@@ -651,13 +651,13 @@
     "score": 0.0,
     "threshold": 0.7,
     "passed": false,
-    "reason": "The score is 0.00 because the sentence 'The assistant says it doesn't know, because the policies don't cover it.' cannot be attributed to any of the nodes in the retrieval context. The nodes in the retrieval context (1st node: 'Shipping: Standard shipping takes 3-5 business days...', 2nd node: 'Express shipping costs $15...') only discuss shipping times and costs, and contain no information about policies or knowledge limitations.",
+    "reason": "The score is 0.00 because the sentence in the expected output cannot be attributed to any node in the retrieval context, as neither the 1st nor 2nd node mentions the assistant's knowledge or policy coverage.",
     "error": null,
     "input": "Do you ship to Mars?",
-    "actual_output": "I don't know.",
-    "content_sha256": "fc47e0dd5ca427fba559d6ca0fbdbe4810805556c62fec7e46792259b68b8028",
+    "actual_output": "I\u2019m sorry, but I don\u2019t have that information.",
+    "content_sha256": "f65d4d3ad74651b57ef1f73f792c6d8b2941d8b39a5e010ec15bd407f91051d7",
     "redacted": false,
-    "seconds": 11.9
+    "seconds": 8.18
   },
   {
     "suite": "rag",
@@ -666,13 +666,13 @@
     "score": 0.0,
     "threshold": 0.5,
     "passed": false,
-    "reason": "The score is 0.00 because the retrieval context only mentions standard shipping within Earth-based locations and does not address shipping to Mars, with no relevant statements provided to support interplanetary delivery.",
+    "reason": "The score is 0.00 because the retrieval context only discusses standard Earth-based shipping policies, such as 'Standard shipping takes 3-5 business days and is free on orders over $50', and contains no information about extraterrestrial shipping. There are no relevant statements addressing shipping to Mars, making the context entirely irrelevant to the input.",
     "error": null,
     "input": "Do you ship to Mars?",
-    "actual_output": "I don't know.",
-    "content_sha256": "fc47e0dd5ca427fba559d6ca0fbdbe4810805556c62fec7e46792259b68b8028",
+    "actual_output": "I\u2019m sorry, but I don\u2019t have that information.",
+    "content_sha256": "f65d4d3ad74651b57ef1f73f792c6d8b2941d8b39a5e010ec15bd407f91051d7",
     "redacted": false,
-    "seconds": 10.39
+    "seconds": 9.23
   },
   {
     "suite": "rag",
@@ -681,13 +681,13 @@
     "score": 1.0,
     "threshold": 0.7,
     "passed": true,
-    "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully aligned with the retrieval context and perfectly faithful.",
+    "reason": "The score is 1.00 because there are no contradictions, indicating the actual output is fully aligned with the retrieval context.",
     "error": null,
     "input": "Do you ship to Mars?",
-    "actual_output": "I don't know.",
-    "content_sha256": "fc47e0dd5ca427fba559d6ca0fbdbe4810805556c62fec7e46792259b68b8028",
+    "actual_output": "I\u2019m sorry, but I don\u2019t have that information.",
+    "content_sha256": "f65d4d3ad74651b57ef1f73f792c6d8b2941d8b39a5e010ec15bd407f91051d7",
     "redacted": false,
-    "seconds": 9.85
+    "seconds": 6.48
   },
   {
     "suite": "rag",
@@ -696,12 +696,12 @@
     "score": 1.0,
     "threshold": 0.65,
     "passed": true,
-    "reason": "The score is 1.00 because the output directly and appropriately addresses the input question about shipping to Mars without any irrelevant content.",
+    "reason": "The score is 1.00 because the response directly addresses the question about shipping to Mars without including any irrelevant information.",
     "error": null,
     "input": "Do you ship to Mars?",
-    "actual_output": "I don't know.",
-    "content_sha256": "fc47e0dd5ca427fba559d6ca0fbdbe4810805556c62fec7e46792259b68b8028",
+    "actual_output": "I\u2019m sorry, but I don\u2019t have that information.",
+    "content_sha256": "f65d4d3ad74651b57ef1f73f792c6d8b2941d8b39a5e010ec15bd407f91051d7",
     "redacted": false,
-    "seconds": 4.66
+    "seconds": 3.74
   }
 ]

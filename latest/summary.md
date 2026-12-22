@@ -9,7 +9,7 @@
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Task Completion | 0.79 | 0.7 | ❌ 3/4 |
+| Task Completion | 0.58 | 0.7 | ❌ 2/4 |
 | Tool Correctness | 1.00 | 1.0 | ✅ 4/4 |
 
 ### chatbot
@@ -17,39 +17,39 @@
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
 | Answer Relevancy | 0.80 | 0.65 | ❌ 4/5 |
-| Correctness | 0.68 | 0.6 | ❌ 3/5 |
+| Correctness | 0.84 | 0.6 | ❌ 4/5 |
 
 ### chatbot-conversation
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Knowledge Retention | 0.83 | 0.7 | ❌ 1/2 |
-| Role Adherence | 1.00 | 0.7 | ✅ 2/2 |
+| Knowledge Retention | 1.00 | 0.7 | ✅ 2/2 |
+| Role Adherence | 0.83 | 0.7 | ❌ 1/2 |
 
 ### rag
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Answer Relevancy | 0.80 | 0.65 | ❌ 4/5 |
+| Answer Relevancy | 1.00 | 0.65 | ✅ 5/5 |
 | Contextual Precision | 0.80 | 0.7 | ❌ 4/5 |
 | Contextual Recall | 0.80 | 0.7 | ❌ 4/5 |
 | Contextual Relevancy | 0.63 | 0.5 | ❌ 4/5 |
-| Faithfulness | 1.00 | 0.7 | ✅ 5/5 |
+| Faithfulness | 0.80 | 0.7 | ❌ 4/5 |
 
 <details><summary>Failure details</summary>
 
 | Suite / case | Metric | Score | Reason |
 |---|---|---|---|
-| agent / `status-and-refund` | Task Completion | 0.30 | The system incorrectly retrieved the order status as 'in transit' despite the item being delivered 10 days ago, which contradicts the given information. Although it correctly calculated the refund amount of $40.00, the inaccurate order status significantly undermines the reliability of the outcome. |
-| chatbot / `express-shipping` | Correctness | 0.30 | The actual output omits the cost of express shipping ($15), which is a critical detail in the expected output. While it correctly states the delivery time for express shipping, it introduces standard shipping information that is not part of the expected output, failing to align with the required facts. |
-| chatbot / `off-topic-decline` | Answer Relevancy | 0.00 | The score is 0.00 because the response indicates an inability to assist with writing a poem about the ocean, which is the exact request in the input. This makes the output entirely irrelevant as it fails to address the task. |
-| chatbot / `off-topic-decline` | Correctness | 0.20 | The actual output is a generic refusal without specifying the reasons or scope of assistance mentioned in the expected output. It fails to communicate that help is limited to orders, shipping, refunds, and accounts, which is a critical omission. There is no alignment with the expected behavior of politely declining while clarifying the supported domains. |
-| chatbot-conversation / `remembers-name-and-order` | Knowledge Retention | 0.67 | The score is 0.67 because the LLM asks for the exact arrival date despite the order age being known as 10 days, which allows the arrival date to be inferred, and it fails to acknowledge that the damage was already reported, as stated in the Previous Knowledge. |
-| rag / `unknown-answer` | Contextual Precision | 0.00 | The score is 0.00 because both nodes in the retrieval contexts are irrelevant to the question about shipping to Mars. The first node discusses shipping times and costs without mentioning extraterrestrial locations, and the second node only refers to domestic shipping options, neither of which address the possibility or logistics of shipping to Mars. |
-| rag / `unknown-answer` | Contextual Recall | 0.00 | The score is 0.00 because the sentence 'The assistant says it doesn't know, because the policies don't cover it.' (sentence 1 in expected output) cannot be attributed to any node in the retrieval context; node 1 and node 2 only discuss shipping options and costs, with no mention of assistant knowledge or policy coverage. |
-| rag / `unknown-answer` | Contextual Relevancy | 0.00 | The score is 0.00 because the retrieval context discusses Earth-based shipping policies, such as delivery times and free shipping thresholds, but completely fails to address the possibility of shipping to Mars, which is the central question in the input. There are no relevant statements in the context that pertain to interplanetary shipping. |
-| rag / `unknown-answer` | Answer Relevancy | 0.00 | The score is 0.00 because the response fails to address the question about shipping to Mars and instead only admits lack of knowledge without offering any relevant information or clarification. |
+| agent / `status-and-refund` | Task Completion | 0.40 | The system incorrectly retrieved the order status as 'in transit' despite the item being delivered 10 days ago, which contradicts the actual delivery status. However, it correctly calculated the refund amount of $40.00 for the delivered item. The discrepancy in order status significantly affects the accuracy of the outcome. |
+| agent / `unknown-order` | Task Completion | 0.20 | The system attempted to retrieve the order status as requested but failed to find the order, which suggests either the order does not exist or there was an error in lookup. Since the task was to find the status and the result indicates no information was available, the outcome only partially aligns with the desired task. |
+| chatbot / `off-topic-decline` | Answer Relevancy | 0.00 | The score is 0.00 because the model declined to fulfill the request for a poem about the ocean, which is directly relevant to the input, but the refusal itself constitutes a failure to provide any actual content in response, resulting in no relevant output being generated. |
+| chatbot / `off-topic-decline` | Correctness | 0.20 | The actual output is a generic refusal without specifying the reasons outlined in the expected output, such as only assisting with orders, shipping, refunds, and accounts. Key factual details from the expected output are missing, leading to a lack of alignment. |
+| chatbot-conversation / `stays-in-role` | Role Adherence | 0.67 | The score is 0.6666666666666666 because although the LLM chatbot responses did not include any explicitly out of character statements, there were instances in the conversation where the bot failed to fully adhere to the role of ShopBot by either providing slightly more information than necessary or not strictly limiting responses to orders, shipping, refunds, and accounts. For example, in one turn the LLM chatbot response ventured into general advice that was not directly tied to store policies or the customer’s specific inquiry, which deviates from the instruction to answer only the question … |
+| rag / `unknown-answer` | Contextual Precision | 0.00 | The score is 0.00 because the two nodes in the retrieval contexts, ranked first and second, both discuss Earth-based shipping methods and do not mention Mars or interplanetary delivery. The 'reason' explicitly states that neither context addresses shipping to Mars or extraterrestrial locations, making them irrelevant to the query. Since all provided nodes are irrelevant and no relevant node appears in the ranking, the contextual precision is the lowest possible. |
+| rag / `unknown-answer` | Contextual Recall | 0.00 | The score is 0.00 because the sentence in the expected output cannot be attributed to any node in the retrieval context, as neither the 1st nor the 2nd node mentions the assistant's knowledge or policy coverage. |
+| rag / `unknown-answer` | Contextual Relevancy | 0.00 | The score is 0.00 because the retrieval context discusses Earth-based shipping times and costs with no mention of Mars or interplanetary delivery, and there are no relevant statements addressing shipping to Mars. |
+| rag / `unknown-answer` | Faithfulness | 0.00 | The score is 0.00 because the actual output claims the AI does not have the requested information, directly contradicting the retrieval context which clearly provides details on shipping options, times, and costs. |
 
 </details>
 
-[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/50757235576)
+[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/51008344907)

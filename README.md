@@ -6,6 +6,7 @@ Scores from the [ai-eval-framework](https://github.com/K11-Software-Solutions/ai
 
 | Date (UTC) | Set | Verdict | Failed cases | Commit | Run | Details |
 |---|---|---|---|---|---|---|
+| 2026-12-28 09:10 | full | ❌ failed | 5/16 | `21dac13` | [#52262254468](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/52262254468) | [summary](runs/2026-12-28T091012Z_full_52262254468/summary.md) |
 | 2026-12-27 08:04 | full | ❌ failed | 4/16 | `21dac13` | [#52078275591](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/52078275591) | [summary](runs/2026-12-27T080401Z_full_52078275591/summary.md) |
 | 2026-12-26 08:05 | full | ❌ failed | 4/16 | `21dac13` | [#51918674453](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/51918674453) | [summary](runs/2026-12-26T080508Z_full_51918674453/summary.md) |
 | 2026-12-25 08:27 | full | ❌ failed | 5/16 | `21dac13` | [#51754577853](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/51754577853) | [summary](runs/2026-12-25T082751Z_full_51754577853/summary.md) |

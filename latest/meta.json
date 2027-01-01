@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-01T09:09:07+00:00",
-  "eval_set": "full",
-  "run_id": "53116714107",
-  "run_url": "https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53116714107",
-  "sha": "21dac139bd20a58f6273720b7a19eea791dbb682",
-  "event": "schedule"
+  "timestamp": "2027-01-01T23:40:30+00:00",
+  "eval_set": "smoke",
+  "run_id": "53217332995",
+  "run_url": "https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53217332995",
+  "sha": "15fb2a1e29c2ad0177ecd5462e290830c3762e93",
+  "event": "push"
 }

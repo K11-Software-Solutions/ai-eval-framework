@@ -11,11 +11,11 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
                                                                     JUnit XML · pass/fail gate
 ```
 
-[![80-second explainer video](artifacts/ai-eval-framework-explainer-thumbnail.png)](artifacts/ai-eval-framework-explainer.mp4)
+[![80-second explainer video](https://raw.githubusercontent.com/K11-Software-Solutions/ai-eval-framework/main/artifacts/ai-eval-framework-explainer-thumbnail.png)](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/artifacts/ai-eval-framework-explainer.mp4)
 
-*80-second explainer: [watch the video](artifacts/ai-eval-framework-explainer.mp4) (MP4, no audio).*
+*80-second explainer: [watch the video](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/artifacts/ai-eval-framework-explainer.mp4) (MP4, no audio).*
 
-📘 **New here? Read the [user manual](artifacts/docs/USER_MANUAL.md)** for a step-by-step guide to evaluating your own app.
+📘 **New here? Read the [user manual](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/artifacts/docs/USER_MANUAL.md)** for a step-by-step guide to evaluating your own app.
 
 ⭐ **Find it useful? [Star the repo](https://github.com/K11-Software-Solutions/ai-eval-framework)** so other teams can find it too.
 
@@ -32,7 +32,7 @@ Reusable evaluation framework for **AI applications**: chatbots, RAG systems and
 | `.github/workflows/ai-eval.yml` | CI for this repo |
 | `.github/workflows/reusable-ai-eval.yml` | **Reusable workflow** that other org repos call |
 | `examples/consumer-repo/` | Copy-paste starter for evaluating another app |
-| `artifacts/` | Explainer video, [user manual](artifacts/docs/USER_MANUAL.md) and [screenshots](artifacts/screenshots) of the PR score comment |
+| `artifacts/` | Explainer video, [user manual](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/artifacts/docs/USER_MANUAL.md) and [screenshots](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/artifacts/screenshots) of the PR score comment |
 
 ## What gets measured
 
@@ -84,11 +84,11 @@ Each run produces:
 - A score table in the **job summary**, also posted as one PR comment that is updated on each run.
 - `reports/` artifacts: `junit.xml`, `ai-eval-results.json` (every score and the judge's reasoning), and `summary.md`.
 
-![The AI eval score table posted as a PR comment](artifacts/screenshots/pr-3-eval-report-passed.png)
+![The AI eval score table posted as a PR comment](https://raw.githubusercontent.com/K11-Software-Solutions/ai-eval-framework/main/artifacts/screenshots/pr-3-eval-report-passed.png)
 
 ## Demo results history
 
-Scheduled, manual and `main` runs add their scores to the **[`demo-results`](../../tree/demo-results)** branch. Pull-request runs don't.
+Scheduled, manual and `main` runs add their scores to the **[`demo-results`](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/../../tree/demo-results)** branch. Pull-request runs don't.
 
 - **`README.md`:** an index of every run, newest first, with its verdict, failed cases, commit and a link to the Actions run.
 - **`latest/`:** the most recent run.
@@ -191,7 +191,7 @@ Tips:
 
 ## Contributing
 
-Contributions are welcome: bug reports, new golden cases, metric presets and docs fixes. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the checks to run and PR guidelines.
+Contributions are welcome: bug reports, new golden cases, metric presets and docs fixes. See [CONTRIBUTING.md](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/CONTRIBUTING.md) for setup, the checks to run and PR guidelines.
 
 ## Support the project
 
@@ -199,4 +199,4 @@ If ai-eval-framework saves you time, **[give it a ⭐ on GitHub](https://github.
 
 ## License
 
-[Apache License 2.0](LICENSE). It's the same license as DeepEval, `huggingface_hub` and smolagents.
+[Apache License 2.0](https://github.com/K11-Software-Solutions/ai-eval-framework/blob/main/LICENSE). It's the same license as DeepEval, `huggingface_hub` and smolagents.

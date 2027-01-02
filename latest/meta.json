@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-02T01:39:59+00:00",
-  "eval_set": "smoke",
-  "run_id": "53230471502",
-  "run_url": "https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53230471502",
+  "timestamp": "2027-01-02T08:48:58+00:00",
+  "eval_set": "full",
+  "run_id": "53273623288",
+  "run_url": "https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53273623288",
   "sha": "1d64e15cddb78f827219a025cc3b0661cab26028",
-  "event": "push"
+  "event": "schedule"
 }

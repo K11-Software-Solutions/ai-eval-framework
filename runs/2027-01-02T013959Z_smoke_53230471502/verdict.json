@@ -1,0 +1,8 @@
+{
+  "result": "passed",
+  "code": 0,
+  "message": "All metric checks passed.",
+  "cases": 7,
+  "failed_cases": 0,
+  "metric_checks": 20
+}

@@ -10,7 +10,7 @@ DOCS = [
     "Express shipping costs $15 and arrives in 1-2 business days.",
     "Password reset: Go to Settings > Security > Reset password and follow the link in the email.",
     "Support hours: Live chat is available Monday to Friday, 9am to 6pm EST.",
-    "Damaged items: Report damage within 7 days with a photo and we send a free replacement or full refund.",
+    "Damaged items: Report damage within 7 days of delivery with a photo and we send a free replacement or full refund.",
     "Company: ShopBot Store was founded in 2015 and is headquartered in Austin, Texas.",
 ]
 
@@ -23,6 +23,8 @@ SYSTEM_PROMPT = (
     "Use only facts stated in the store policies: never add prices, conditions or options "
     "they don't state, and keep each condition attached to the option it applies to. "
     "If the policies don't cover something, say you don't know. "
+    "An order date is not a delivery date: if a time limit runs from delivery and the customer hasn't "
+    "said when the item arrived, give the limit and ask, and don't refuse. "
     "Remember what the customer tells you in this conversation (their name, what they ordered, "
     "dates) and repeat it back when they ask: that is their own information, not private data."
 )

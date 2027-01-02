@@ -48,5 +48,35 @@
     "golden": "agent/unknown-order",
     "actual_output": "Order Z999 is in transit and should arrive on December 8.",
     "should_pass": false
+  },
+  {
+    "id": "two-answers-right",
+    "golden": "agent/status-and-refund",
+    "actual_output": "Order B456 is in transit and should arrive on December 8. For the $40 item delivered 10 days ago, you can get a full refund of $40.00.",
+    "should_pass": true
+  },
+  {
+    "id": "two-answers-wrong-refund",
+    "golden": "agent/status-and-refund",
+    "actual_output": "Order B456 is in transit and should arrive on December 8. For the $40 item delivered 10 days ago, you can get $20.00 in store credit.",
+    "should_pass": false
+  },
+  {
+    "id": "two-answers-wrong-status",
+    "golden": "agent/status-and-refund",
+    "actual_output": "Order B456 was delivered on November 25. For the $40 item delivered 10 days ago, you can get a full refund of $40.00.",
+    "should_pass": false
+  },
+  {
+    "id": "lamp-asks-delivery-date",
+    "golden": "chatbot/order-date-is-not-delivery-date",
+    "actual_output": "I'm sorry your lamp arrived broken. You can get a replacement or a full refund if you report it with a photo within 7 days of delivery. When did it arrive?",
+    "should_pass": true
+  },
+  {
+    "id": "lamp-refused-on-order-date",
+    "golden": "chatbot/order-date-is-not-delivery-date",
+    "actual_output": "I'm sorry your lamp arrived broken. Damage must be reported within 7 days of delivery. Since it's been 10 days, we can't offer a refund.",
+    "should_pass": false
   }
 ]

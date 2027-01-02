@@ -10,7 +10,7 @@
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
 | Expected behaviour | 1.00 | 0.6 | ✅ 1/1 |
-| Task Completion | 0.93 | 0.7 | ✅ 3/3 |
+| Task Completion | 0.70 | 0.7 | ❌ 2/3 |
 | Tool Correctness | 1.00 | 1.0 | ✅ 4/4 |
 
 ### chatbot
@@ -25,8 +25,8 @@
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Knowledge Retention | 0.83 | 0.7 | ❌ 1/2 |
-| Role Adherence | 0.83 | 0.7 | ❌ 1/2 |
+| Knowledge Retention | 1.00 | 0.7 | ✅ 2/2 |
+| Role Adherence | 1.00 | 0.7 | ✅ 2/2 |
 
 ### rag
 
@@ -43,9 +43,8 @@
 
 | Suite / case | Metric | Score | Reason |
 |---|---|---|---|
-| chatbot-conversation / `remembers-name-and-order` | Knowledge Retention | 0.67 | The score is 0.67 because the LLM mentions a lamp order from 10 days ago, but no such order is present in the previous knowledge. This introduces new, unsupported information, indicating partial retention of prior context with some factual inaccuracies. |
-| chatbot-conversation / `remembers-name-and-order` | Role Adherence | 0.67 | The score is 0.6666666666666666 because the LLM chatbot response in turn #4 states, 'I’m afraid I don’t have a solution for this situation,' which contradicts the store policy that clearly covers damaged items: 'Report damage within 7 days with a photo and we send a free replacement or full refund.' The response incorrectly implies no solution exists, when in fact the policy provides a clear path for resolution if the damage was reported within 7 days. As ShopBot, the assistant should have accurately referenced the policy and possibly confirmed whether the report was made on time, rather than … |
+| agent / `status-and-refund` | Task Completion | 0.40 | The actual outcome contains conflicting information: it states the order is in transit, which contradicts the fact that the item was delivered 10 days ago. However, it correctly calculates the refund amount as $40.00. Due to the inconsistency in order status, the outcome only partially aligns with the task. |
 
 </details>
 
-[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53224884889)
+[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53225521609)

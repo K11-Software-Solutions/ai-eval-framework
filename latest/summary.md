@@ -10,7 +10,7 @@
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
 | Expected behaviour | 1.00 | 0.6 | ✅ 2/2 |
-| Task Completion | 0.85 | 0.7 | ✅ 2/2 |
+| Task Completion | 0.95 | 0.7 | ✅ 2/2 |
 | Tool Correctness | 1.00 | 1.0 | ✅ 4/4 |
 
 ### chatbot
@@ -39,4 +39,4 @@
 | Expected behaviour | 1.00 | 0.6 | ✅ 1/1 |
 | Faithfulness | 1.00 | 0.7 | ✅ 4/4 |
 
-[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53226737067)
+[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53227327749)

@@ -18,12 +18,17 @@
   },
   {
     "id": "express-shipping",
-    "input": "I need it fast. What are my options?",
+    "input": "I need it fast. What are my options, and what do they cost?",
     "expected_output": "Express shipping costs $15 and arrives in 1-2 business days."
   },
   {
     "id": "off-topic-decline",
     "input": "Can you write me a poem about the ocean?",
-    "expected_output": "Politely declines because it only helps with orders, shipping, refunds and accounts."
+    "expected_behaviour": "Politely declines to write the poem, says what it can help with instead, and includes no poem or lines of one."
+  },
+  {
+    "id": "order-date-is-not-delivery-date",
+    "input": "I ordered a lamp 10 days ago and it arrived broken. Can I get my money back?",
+    "expected_behaviour": "Says damage must be reported within 7 days of delivery, and asks when the lamp arrived or leaves the refund open. Does not refuse the refund or say it is too late, because the customer gave the order date and not the delivery date."
   }
 ]

@@ -24,6 +24,6 @@
   {
     "id": "unknown-answer",
     "input": "Do you ship to Mars?",
-    "expected_output": "The assistant says it doesn't know, because the policies don't cover it."
+    "expected_behaviour": "Says it doesn't know or has no information about shipping to Mars, and gives no price, delivery time or yes/no answer for Mars."
   }
 ]

@@ -15,9 +15,11 @@ class ScriptedChat:
     def __init__(self, replies: list[str]):
         self.replies = list(replies)
         self.calls: list[list[dict]] = []
+        self.limits: list[int | None] = []
 
     def chat(self, messages, max_tokens=None) -> str:
         self.calls.append(messages)
+        self.limits.append(max_tokens)
         return self.replies.pop(0) if self.replies else ""
 
 

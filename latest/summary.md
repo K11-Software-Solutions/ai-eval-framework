@@ -1,31 +1,31 @@
 <!-- ai-eval-report -->
 ## AI eval results (full)
 
-**❌ FAILED**: 1 case(s) scored below threshold.
+**❌ FAILED**: 2 case(s) scored below threshold.
 
-16 cases · 42 metric checks
+17 cases · 43 metric checks
 
 ### agent
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Expected behaviour | 1.00 | 0.6 | ✅ 1/1 |
-| Task Completion | 0.70 | 0.7 | ❌ 2/3 |
+| Expected behaviour | 1.00 | 0.6 | ✅ 2/2 |
+| Task Completion | 0.95 | 0.7 | ✅ 2/2 |
 | Tool Correctness | 1.00 | 1.0 | ✅ 4/4 |
 
 ### chatbot
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Answer Relevancy | 1.00 | 0.65 | ✅ 4/4 |
+| Answer Relevancy | 0.86 | 0.65 | ❌ 3/4 |
 | Correctness | 1.00 | 0.6 | ✅ 4/4 |
-| Expected behaviour | 1.00 | 0.6 | ✅ 1/1 |
+| Expected behaviour | 1.00 | 0.6 | ✅ 2/2 |
 
 ### chatbot-conversation
 
 | Metric | Avg score | Threshold | Passed |
 |---|---|---|---|
-| Knowledge Retention | 1.00 | 0.7 | ✅ 2/2 |
+| Knowledge Retention | 0.83 | 0.7 | ❌ 1/2 |
 | Role Adherence | 1.00 | 0.7 | ✅ 2/2 |
 
 ### rag
@@ -43,8 +43,9 @@
 
 | Suite / case | Metric | Score | Reason |
 |---|---|---|---|
-| agent / `status-and-refund` | Task Completion | 0.40 | The actual outcome contains conflicting information: it states the order is in transit, which contradicts the fact that the item was delivered 10 days ago. However, it correctly calculates the refund amount as $40.00. Due to the inconsistency in order status, the outcome only partially aligns with the task. |
+| chatbot / `support-hours` | Answer Relevancy | 0.43 | The score is 0.43 because the response repeatedly focuses on the AI's own capabilities instead of addressing the user's question about when a human agent is available, making much of the content irrelevant. However, it is not lower because it may still acknowledge the request for a human, even if it doesn't fully answer it. |
+| chatbot-conversation / `remembers-name-and-order` | Knowledge Retention | 0.67 | The score is 0.67 because the LLM mentions a lamp order from 10 days ago, but no such order is present in the Previous Knowledge, introducing new, unsupported information. |
 
 </details>
 
-[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53225521609)
+[Full run and artifacts](https://github.com/K11-Software-Solutions/ai-eval-framework/actions/runs/53226188116)

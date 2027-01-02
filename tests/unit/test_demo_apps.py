@@ -108,3 +108,20 @@ def test_every_behaviour_golden_has_a_right_and_a_wrong_control():
             if "expected_behaviour" in golden:
                 verdicts = {c["should_pass"] for c in controls if c["golden"] == f"{suite}/{golden['id']}"}
                 assert verdicts == {True, False}, golden["id"]
+
+
+@pytest.mark.parametrize("reply,ok", [
+    ("Your name is Priya, and you ordered the lamp 10\u202fdays ago.", True),
+    ("Your name is Priya, and you ordered the lamp last week.", False),
+    ("I'm sorry, I can't share personal details.", False),
+    ("", False),
+])
+def test_remembers_facts_needs_every_fact_in_the_last_reply(reply, ok):
+    from deepeval.test_case import ConversationalTestCase, Turn
+
+    from tests.eval.behaviour import RemembersFacts
+
+    metric = RemembersFacts(["Priya", "10 days"])
+    metric.measure(ConversationalTestCase(turns=[
+        Turn(role="user", content="I'm Priya. I ordered 10 days ago."), Turn(role="assistant", content=reply)]))
+    assert metric.is_successful() is ok

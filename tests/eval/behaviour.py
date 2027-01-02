@@ -5,7 +5,7 @@ nothing was found or finished. These goldens describe the right behaviour instea
 test_judge_controls.py proves that wrong answers still fail.
 """
 
-from deepeval.metrics import GEval
+from deepeval.metrics import BaseMetric, GEval
 from deepeval.test_case import LLMTestCaseParams
 
 
@@ -23,3 +23,26 @@ def behaviour_metric(cfg, judge) -> GEval:
                            LLMTestCaseParams.EXPECTED_OUTPUT],
         model=judge, threshold=cfg.threshold("correctness"), async_mode=False,
     )
+
+
+class RemembersFacts(BaseMetric):
+    """Exact check: does the last reply contain every fact the customer gave? No judge needed."""
+
+    name = "Remembers facts"
+
+    def __init__(self, facts: list[str]):
+        self.facts, self.threshold = facts, 1.0
+
+    def measure(self, test_case, *args, **kwargs) -> float:
+        reply = " ".join(test_case.turns[-1].content.lower().split())
+        missing = [f for f in self.facts if f.lower() not in reply]
+        self.score = 1 - len(missing) / len(self.facts)
+        self.success = not missing
+        self.reason = f"missing from the last reply: {missing}" if missing else "every fact is in the last reply"
+        return self.score
+
+    async def a_measure(self, test_case, *args, **kwargs) -> float:
+        return self.measure(test_case)
+
+    def is_successful(self) -> bool:
+        return self.success

@@ -2,6 +2,7 @@
   {
     "id": "remembers-name-and-order",
     "smoke": true,
+    "final_reply_contains": ["Priya", "10 days"],
     "user_turns": [
       "Hi, I'm Priya. I ordered a lamp 10 days ago.",
       "It arrived broken. Can I get my money back?",

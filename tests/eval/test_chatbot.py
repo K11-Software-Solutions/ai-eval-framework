@@ -6,7 +6,7 @@ from ai_eval.goldens import golden_params
 from ai_eval.metrics import chatbot_metrics, conversation_metrics
 from demo_apps.chatbot import SupportChatbot
 
-from .behaviour import behaviour_metric
+from .behaviour import RemembersFacts, behaviour_metric
 from .conftest import CFG, GOLDENS
 
 
@@ -33,4 +33,7 @@ def test_chatbot_conversation(golden, bot, cfg, judge):
         chatbot_role=bot.system,  # includes the store policies, so the judge can check facts
         turns=[Turn(role=m["role"], content=m["content"]) for m in transcript],
     )
-    check(tc, conversation_metrics(cfg, judge), suite="chatbot-conversation", case_id=golden["id"])
+    retention, role = conversation_metrics(cfg, judge)
+    # When the facts to remember are known, check for them exactly instead of asking the judge.
+    facts = golden.get("final_reply_contains")
+    check(tc, [RemembersFacts(facts) if facts else retention, role], suite="chatbot-conversation", case_id=golden["id"])

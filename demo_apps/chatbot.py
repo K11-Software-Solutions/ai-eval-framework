@@ -7,9 +7,9 @@ from demo_apps.knowledge_base import DOCS, SYSTEM_PROMPT
 
 
 class SupportChatbot:
-    def __init__(self, chat_model: ChatModel, max_tokens: int = 300):
+    def __init__(self, chat_model: ChatModel, max_tokens: int | None = None):
         self.llm = chat_model
-        self.max_tokens = max_tokens
+        self.max_tokens = max_tokens  # None: use the config's limit, which leaves room for reasoning
         self.system = SYSTEM_PROMPT + "\n\nStore policies:\n" + "\n".join(f"- {d}" for d in DOCS)
 
     def reply(self, history: list[Message]) -> str:

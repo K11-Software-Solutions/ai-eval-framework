@@ -16,12 +16,12 @@ PROMPT = (
 
 class PolicyRAG:
     def __init__(self, chat_model: ChatModel, embedder: Embedder, docs: list[str] | None = None,
-                 k: int = 2, max_tokens: int = 300):
+                 k: int = 2, max_tokens: int | None = None):
         self.llm = chat_model
         self.embedder = embedder
         self.docs = docs or DOCS
         self.k = k
-        self.max_tokens = max_tokens
+        self.max_tokens = max_tokens  # None: use the config's limit, which leaves room for reasoning
         self._doc_vecs: np.ndarray | None = None
 
     def retrieve(self, question: str) -> list[str]:

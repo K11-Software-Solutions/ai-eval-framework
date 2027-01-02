@@ -91,3 +91,20 @@ def test_duplicate_golden_ids_rejected(tmp_path):
     f.write_text(json.dumps([{"id": "x"}, {"id": "x"}]))
     with pytest.raises(ValueError, match="duplicate"):
         load_goldens(f)
+
+
+def test_demo_apps_use_the_configured_token_limit():
+    """A fixed 300-token limit cut answers off, because the model spends tokens reasoning first."""
+    llm = ScriptedChat(["a", "b"])
+    SupportChatbot(llm).ask("Is shipping free?")
+    PolicyRAG(llm, BagOfWordsEmbedder(DOCS)).answer("Is shipping free?")
+    assert llm.limits == [None, None]
+
+
+def test_every_behaviour_golden_has_a_right_and_a_wrong_control():
+    controls = load_goldens(GOLDENS / "judge_controls.json")
+    for suite in ("chatbot", "rag", "agent"):
+        for golden in load_goldens(GOLDENS / f"{suite}.json"):
+            if "expected_behaviour" in golden:
+                verdicts = {c["should_pass"] for c in controls if c["golden"] == f"{suite}/{golden['id']}"}
+                assert verdicts == {True, False}, golden["id"]

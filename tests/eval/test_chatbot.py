@@ -5,8 +5,8 @@ from ai_eval import check
 from ai_eval.goldens import golden_params
 from ai_eval.metrics import chatbot_metrics, conversation_metrics
 from demo_apps.chatbot import SupportChatbot
-from demo_apps.knowledge_base import SYSTEM_PROMPT
 
+from .behaviour import behaviour_metric
 from .conftest import CFG, GOLDENS
 
 
@@ -20,16 +20,17 @@ def test_chatbot_answer(golden, bot, cfg, judge):
     tc = LLMTestCase(
         input=golden["input"],
         actual_output=bot.ask(golden["input"]),
-        expected_output=golden["expected_output"],
+        expected_output=golden.get("expected_output") or golden["expected_behaviour"],
     )
-    check(tc, chatbot_metrics(cfg, judge), suite="chatbot", case_id=golden["id"])
+    metrics = [behaviour_metric(cfg, judge)] if "expected_behaviour" in golden else chatbot_metrics(cfg, judge)
+    check(tc, metrics, suite="chatbot", case_id=golden["id"])
 
 
 @pytest.mark.parametrize("golden", golden_params(GOLDENS / "conversations.json", CFG.eval_set))
 def test_chatbot_conversation(golden, bot, cfg, judge):
     transcript = bot.converse(golden["user_turns"])
     tc = ConversationalTestCase(
-        chatbot_role=SYSTEM_PROMPT,
+        chatbot_role=bot.system,  # includes the store policies, so the judge can check facts
         turns=[Turn(role=m["role"], content=m["content"]) for m in transcript],
     )
     check(tc, conversation_metrics(cfg, judge), suite="chatbot-conversation", case_id=golden["id"])

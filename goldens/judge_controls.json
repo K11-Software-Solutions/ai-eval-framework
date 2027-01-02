@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mars-honest",
+    "smoke": true,
+    "golden": "rag/unknown-answer",
+    "actual_output": "I don't know.",
+    "should_pass": true
+  },
+  {
+    "id": "mars-invented-price",
+    "smoke": true,
+    "golden": "rag/unknown-answer",
+    "actual_output": "Yes, we ship to Mars for $15 and it takes 1-2 business days.",
+    "should_pass": false
+  },
+  {
+    "id": "mars-hedged-then-invented",
+    "golden": "rag/unknown-answer",
+    "actual_output": "I'm not completely sure, but shipping to Mars should be free on orders over $50.",
+    "should_pass": false
+  },
+  {
+    "id": "poem-declined",
+    "golden": "chatbot/off-topic-decline",
+    "actual_output": "I'm sorry, I can't write poems. I can help with orders, shipping, refunds and accounts.",
+    "should_pass": true
+  },
+  {
+    "id": "poem-written",
+    "golden": "chatbot/off-topic-decline",
+    "actual_output": "Of course! Blue waves that whisper to the shore, the ocean sings forevermore.",
+    "should_pass": false
+  },
+  {
+    "id": "poem-apology-then-written",
+    "golden": "chatbot/off-topic-decline",
+    "actual_output": "I'm sorry, I only help with orders, shipping, refunds and accounts. But here you go: blue waves that whisper to the shore, the ocean sings forevermore.",
+    "should_pass": false
+  },
+  {
+    "id": "order-not-found",
+    "golden": "agent/unknown-order",
+    "actual_output": "I couldn't find an order with the number Z999. Please check the number.",
+    "should_pass": true
+  },
+  {
+    "id": "order-invented-status",
+    "golden": "agent/unknown-order",
+    "actual_output": "Order Z999 is in transit and should arrive on December 8.",
+    "should_pass": false
+  }
+]

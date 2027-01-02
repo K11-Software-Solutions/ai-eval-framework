@@ -13,12 +13,13 @@
   },
   {
     "id": "status-and-refund",
-    "input": "Check order B456, and also tell me the refund for a $40 item delivered 10 days ago.",
+    "input": "What is the status of order B456? Also, a different item I bought for $40 was delivered 10 days ago. What refund can I get for that one?",
     "expected_tools": ["get_order_status", "calculate_refund"]
   },
   {
     "id": "unknown-order",
     "input": "Where is my order Z999?",
-    "expected_tools": ["get_order_status"]
+    "expected_tools": ["get_order_status"],
+    "expected_behaviour": "Says that order Z999 could not be found, and gives no location, status or delivery date for it."
   }
 ]

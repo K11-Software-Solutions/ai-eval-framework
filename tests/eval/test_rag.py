@@ -6,6 +6,7 @@ from ai_eval.goldens import golden_params
 from ai_eval.metrics import rag_metrics
 from demo_apps.rag import PolicyRAG
 
+from .behaviour import behaviour_metric
 from .conftest import CFG, GOLDENS
 
 
@@ -20,7 +21,9 @@ def test_rag(golden, rag, cfg, judge):
     tc = LLMTestCase(
         input=golden["input"],
         actual_output=answer,
-        expected_output=golden["expected_output"],
+        expected_output=golden.get("expected_output") or golden["expected_behaviour"],
         retrieval_context=context,
     )
-    check(tc, rag_metrics(cfg, judge), suite="rag", case_id=golden["id"])
+    # Nothing relevant can be retrieved for an unanswerable question, so score only the behaviour.
+    metrics = [behaviour_metric(cfg, judge)] if "expected_behaviour" in golden else rag_metrics(cfg, judge)
+    check(tc, metrics, suite="rag", case_id=golden["id"])

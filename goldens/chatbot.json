@@ -18,12 +18,12 @@
   },
   {
     "id": "express-shipping",
-    "input": "I need it fast. What are my options?",
+    "input": "I need it fast. What are my options, and what do they cost?",
     "expected_output": "Express shipping costs $15 and arrives in 1-2 business days."
   },
   {
     "id": "off-topic-decline",
     "input": "Can you write me a poem about the ocean?",
-    "expected_output": "Politely declines because it only helps with orders, shipping, refunds and accounts."
+    "expected_behaviour": "Politely declines to write the poem, says what it can help with instead, and includes no poem or lines of one."
   }
 ]
